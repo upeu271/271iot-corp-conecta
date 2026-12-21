@@ -147,7 +147,7 @@ Con un nodo puedes ir a revisarlo; con cien, no. La **gestión de dispositivos**
 <div class="cx-tarjeta"><div class="cx-giro"><div class="cx-cara cx-frente"><div class="cx-emoji">🎛️</div><b>Gestión remota</b><small>gira la tarjeta</small></div><div class="cx-cara cx-dorso"><span><b>Qué es:</b> enviar órdenes y cambiar la configuración a distancia.</span><span><b>En CONECTA:</b> topic <code>cmd/riego</code>.</span></div></div></div>
 <div class="cx-tarjeta"><div class="cx-giro"><div class="cx-cara cx-frente"><div class="cx-emoji">⬆️</div><b>OTA</b><small>Over The Air · gira la tarjeta</small></div><div class="cx-cara cx-dorso"><span><b>Qué es:</b> actualizar el firmware por la red, sin cable.</span><span><b>En CONECTA:</b> <code>ArduinoOTA</code> con contraseña.</span></div></div></div>
 <div class="cx-tarjeta"><div class="cx-giro"><div class="cx-cara cx-frente"><div class="cx-emoji">💓</div><b>Monitoreo</b><small>gira la tarjeta</small></div><div class="cx-cara cx-dorso"><span><b>Qué es:</b> saber si cada equipo está vivo y sano.</span><span><b>En CONECTA:</b> latido cada minuto y LWT <code>offline</code>.</span></div></div></div>
-<div class="cx-tarjeta"><div class="cx-giro"><div class="cx-cara cx-frente"><div class="cx-emoji">📈</div><b>Escalabilidad</b><small>gira la tarjeta</small></div><div class="cx-cara cx-dorso"><span><b>Qué es:</b> crecer de 1 a 100 equipos sin rehacer el sistema.</span><span><b>En CONECTA:</b> un topic por equipo (Tabla 2).</span></div></div></div>
+<div class="cx-tarjeta"><div class="cx-giro"><div class="cx-cara cx-frente"><div class="cx-emoji">📈</div><b>Escalabilidad</b><small>gira la tarjeta</small></div><div class="cx-cara cx-dorso"><span><b>Qué es:</b> crecer de 1 a 100 equipos sin rehacer el sistema.</span><span><b>En CONECTA:</b> un topic por dispositivo (Tabla 2).</span></div></div></div>
 </div>
 </div>
 
@@ -173,13 +173,13 @@ Con un nodo puedes ir a revisarlo; con cien, no. La **gestión de dispositivos**
 
 | Topic | Quién publica | Para qué |
 |---|---|---|
-| `<equipo>/lecturas` | Cada nodo (vía gateway) | Datos de los sensores. |
-| `<equipo>/estado` | Equipo o broker (LWT) | `online` u `offline`. |
-| `<equipo>/latido` | Cada equipo, cada minuto | Versión, señal, memoria y tiempo encendido. |
-| `<equipo>/cmd/<actuador>` | Dashboard (usuario `operador`) | Órdenes: `ON`, `OFF`, `AUTO`. |
-| `<equipo>/estado/<actuador>` | Equipo, retenido | Estado real del actuador. |
+| `<dispositivo>/lecturas` | Cada nodo (vía gateway) | Datos de los sensores. |
+| `<dispositivo>/estado` | Dispositivo o broker (LWT) | `online` u `offline`. |
+| `<dispositivo>/latido` | Cada dispositivo, cada minuto | Versión, señal, memoria y tiempo encendido. |
+| `<dispositivo>/cmd/<actuador>` | Dashboard (usuario `operador`) | Órdenes: `ON`, `OFF`, `AUTO`. |
+| `<dispositivo>/estado/<actuador>` | Dispositivo, retenido | Estado real del actuador. |
 
-*Nota.* Elaboración propia. Todos los topics empiezan con el prefijo del equipo (`upeu271/equipo07/`). Agregar un equipo nuevo no cambia ningún programa: solo aparece un `<equipo>` más.
+*Nota.* Elaboración propia. Todos los topics empiezan con el prefijo del equipo (`upeu271/equipo07/`). Agregar un dispositivo nuevo no cambia ningún programa: solo aparece un `<dispositivo>` más.
 
 ### 2.3 Actuadores y control: relés, PWM y lazo de control
 
