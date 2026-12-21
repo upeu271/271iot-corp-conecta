@@ -1,8 +1,8 @@
 # Guía de la plantilla
 
-Para docentes y grupos. El [README](README.md) es la presentación del proyecto que entrega cada grupo: se completa con el proyecto propio y no lleva instrucciones.
+Para docentes y grupos. El [README](README.md) de este repositorio presenta el proyecto de referencia CONECTA. Cada grupo lo usa como modelo para presentar su propia invención: reemplaza la portada, el problema, la arquitectura, los componentes y el kit por los suyos, y no deja instrucciones.
 
-Antes de entregar, en el `README.md`: reemplaza todos los marcadores `{{ }}`, agrega logo y capturas, y cambia `upeu271/271iot-corp-conecta` por tu repositorio en la insignia, el enlace **Documentación** y el `git clone`. Cámbialo también en el enlace **Repositorio** de `docs/index.md`. En **Demo** va la dirección de la demo en producción (`{{URL_PRODUCCION}}`).
+Antes de entregar, en el `README.md`: agrega capturas del prototipo y del dashboard, la sección de equipo con sus usuarios de GitHub, y cambia `upeu271/271iot-corp-conecta` por tu repositorio en la insignia, los enlaces al sitio y el `git clone`. Cámbialo también en el enlace **Repositorio** de `docs/index.md`.
 
 ## Ejemplos de presentación
 
