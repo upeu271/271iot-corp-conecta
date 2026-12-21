@@ -59,34 +59,38 @@
 
   /* ---------------- 2. Curva de temperatura que se dibuja ---------------- */
   function iniciarHelada(fig) {
-    var curva = fig.querySelector(".cx-curva");
+    var curvas = Array.prototype.slice.call(fig.querySelectorAll(".cx-curva"));
     var reloj = fig.querySelector(".cx-reloj");
     var dur = +(fig.dataset.duracion || 7);
     var horas = (fig.dataset.horas || "").split(",");
-    var largo = curva.getTotalLength();
+    var largos = curvas.map(function (c) { return c.getTotalLength(); });
     var raf = null;
 
+    function fijar(p) {
+      curvas.forEach(function (c, k) {
+        c.style.strokeDasharray = largos[k];
+        c.style.strokeDashoffset = largos[k] * (1 - p);
+      });
+    }
     function animar() {
       cancelAnimationFrame(raf);
-      curva.style.strokeDasharray = largo;
-      curva.style.strokeDashoffset = largo;
+      fijar(0);
       fig.querySelectorAll(".cx-marca").forEach(function (m) {
         m.style.setProperty("--cx-retraso", (dur * (+m.dataset.t || 0)) + "s");
       });
       reiniciarClase(fig, "cx-play");
-      if (reducir) { curva.style.strokeDashoffset = 0; if (reloj && horas.length > 1) reloj.textContent = "🕒 " + horas[horas.length - 1]; return; }
+      if (reducir) { fijar(1); if (reloj && horas.length > 1) reloj.textContent = "🕒 " + horas[horas.length - 1]; return; }
       var t0 = null;
       function cuadro(ts) {
         if (!t0) t0 = ts;
         var p = Math.min((ts - t0) / (dur * 1000), 1);
-        curva.style.strokeDashoffset = largo * (1 - p);
+        fijar(p);
         if (reloj && horas.length > 1) reloj.textContent = "🕒 " + horas[Math.min(Math.floor(p * (horas.length - 1) + 0.0001), horas.length - 1)];
         if (p < 1) raf = requestAnimationFrame(cuadro);
       }
       raf = requestAnimationFrame(cuadro);
     }
-    curva.style.strokeDasharray = largo;
-    curva.style.strokeDashoffset = largo;
+    fijar(0);
     alVerse(fig, animar, 0.5);
     var b = fig.querySelector('[data-cx="repetir"]');
     if (b) b.addEventListener("click", animar);
@@ -154,6 +158,7 @@
     [".cx-flujo", iniciarFlujo],
     [".cx-helada", iniciarHelada],
     [".cx-venn", iniciarReproducible],
+    [".cx-escalonado", iniciarReproducible],
     [".cx-timeline", iniciarLinea],
     [".cx-tarjetas", iniciarTarjetas],
     [".cx-quiz", iniciarQuiz]

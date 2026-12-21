@@ -48,8 +48,8 @@
 .cx-flujo .cx-paquete { fill: var(--cx-ambar); filter: drop-shadow(0 0 4px var(--cx-ambar)); }
 .cx-flujo .cx-nodo rect { fill: var(--md-default-bg-color, #fff); stroke: var(--cx-borde); stroke-width: 2; rx: 12; transition: all .35s ease; }
 .cx-flujo .cx-nodo { cursor: pointer; transition: transform .35s ease; transform-box: fill-box; transform-origin: center; }
-.cx-flujo .cx-nodo .cx-ico { font-size: 22px; }
-.cx-flujo .cx-nodo .cx-tit { font-size: 13px; font-weight: 700; }
+.cx-flujo .cx-nodo .cx-ico { font-size: 24px; }
+.cx-flujo .cx-nodo .cx-tit { font-size: 15px; font-weight: 700; }
 .cx-flujo .cx-nodo:hover rect { stroke: var(--md-primary-fg-color, #3f51b5); }
 .cx-flujo .cx-nodo.cx-activo rect { stroke: var(--cx-ambar); stroke-width: 4; fill: var(--cx-ambar-claro); }
 .cx-flujo .cx-nodo.cx-activo { transform: scale(1.08); }
@@ -138,7 +138,7 @@
 /* --------------------------------------------------------------------------
    6. Tarjetas que giran (sectores, conceptos)
    -------------------------------------------------------------------------- */
-.cx-tarjetas { display: grid; grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr)); gap: .8rem; margin: .5rem 0; }
+.cx-tarjetas { display: grid; grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr)); gap: .8rem; margin: .5rem 0; }
 .cx-tarjeta { perspective: 900px; height: 10.5rem; cursor: pointer; }
 .cx-tarjeta .cx-cara { position: absolute; inset: 0; border-radius: 12px; padding: .8rem; backface-visibility: hidden;
   display: flex; flex-direction: column; justify-content: center; border: 1px solid var(--cx-borde); }
@@ -169,14 +169,58 @@
 .cx-marcador { font-size: .78rem; font-weight: 700; }
 
 /* --------------------------------------------------------------------------
+   8. Variantes del gráfico: varias curvas y leyenda
+   -------------------------------------------------------------------------- */
+.cx-helada .cx-curva.cx-b { stroke: var(--cx-azul); }
+.cx-helada .cx-curva.cx-c { stroke: var(--cx-verde); }
+.cx-helada .cx-curva.cx-gris { stroke: var(--cx-suave); stroke-dasharray: 6 6; }
+.cx-chips { display: flex; flex-wrap: wrap; gap: .8rem; font-size: .72rem; margin-top: .3rem; }
+.cx-chip::before { content: ""; display: inline-block; width: 1.4rem; height: 4px; border-radius: 2px; margin-right: .35rem; vertical-align: middle; background: var(--cx-rojo); }
+.cx-chip.cx-b::before { background: var(--cx-azul); } .cx-chip.cx-c::before { background: var(--cx-verde); }
+
+/* --------------------------------------------------------------------------
+   9. Bloques que aparecen en secuencia (cadenas, pilas de capas)
+   -------------------------------------------------------------------------- */
+.cx-escalonado .cx-a { opacity: 0; transform: translateY(14px); }
+.cx-escalonado.cx-play .cx-a { animation: cx-sube .55s ease forwards; animation-delay: calc(var(--i, 0) * .45s); }
+@keyframes cx-sube { to { opacity: 1; transform: none; } }
+.cx-cadena { display: flex; flex-wrap: nowrap; align-items: stretch; gap: .3rem; }
+@media (max-width: 700px) { .cx-cadena { flex-wrap: wrap; } .cx-cadena .cx-eslabon { flex-basis: 40%; } }
+.cx-cadena .cx-eslabon { flex: 1 1 0; min-width: 0; border-radius: 10px; padding: .5rem .3rem; text-align: center; font-size: .64rem; line-height: 1.35; overflow-wrap: normal; word-break: normal; hyphens: manual;
+  background: var(--md-default-bg-color, #fff); border: 2px solid var(--cx-borde); }
+.cx-cadena .cx-eslabon .cx-emoji { font-size: 1.6rem; display: block; }
+.cx-cadena .cx-eslabon b { display: block; font-size: .7rem; margin: .15rem 0; }
+.cx-cadena .cx-flecha { align-self: center; font-size: .9rem; color: var(--cx-ambar); font-weight: 900; }
+.cx-pilas { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: .8rem; }
+.cx-pila { display: flex; flex-direction: column-reverse; gap: .35rem; }
+.cx-pila h4 { margin: 0 0 auto !important; padding-bottom: .3rem; font-size: .8rem !important; text-align: center; order: 99; }
+.cx-capa { border-radius: 8px; padding: .45rem .6rem; font-size: .72rem; color: #111; border-left: 6px solid rgba(0,0,0,.25); }
+.cx-capa b { display: block; font-size: .78rem; }
+.cx-k1 { background: #c8e6c9; } .cx-k2 { background: #bbdefb; } .cx-k3 { background: #ffe0b2; } .cx-k4 { background: #e1bee7; } .cx-k5 { background: #eeeeee; }
+
+/* --------------------------------------------------------------------------
+   10. Señales de bus animadas
+   -------------------------------------------------------------------------- */
+.cx-ondas { display: grid; grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr)); gap: .8rem; margin: .5rem 0; }
+.cx-onda { border: 1px solid var(--cx-borde); border-radius: 12px; padding: .6rem .7rem; background: var(--md-default-bg-color, #fff); font-size: .7rem; }
+.cx-onda b { font-size: .85rem; }
+.cx-onda .cx-hilos { color: var(--cx-suave); }
+.cx-onda svg { width: 100%; height: auto; display: block; margin: .35rem 0; background: var(--cx-fondo); border-radius: 6px; }
+.cx-onda svg text { font-size: 9px; fill: var(--cx-suave); font-family: var(--md-code-font-family, monospace); }
+.cx-onda .cx-tren { animation: cx-desliza var(--cx-periodo, 2s) linear infinite; }
+.cx-onda path { fill: none; stroke-width: 2; }
+@keyframes cx-desliza { to { transform: translateX(-40px); } }
+
+/* --------------------------------------------------------------------------
    Accesibilidad: sin animaciones si el usuario lo pide
    -------------------------------------------------------------------------- */
 @media (prefers-reduced-motion: reduce) {
   .cx-figura *, .cx-th, .cx-tarjeta .cx-giro { animation: none !important; transition: none !important; }
-  .cx-th { opacity: 1; transform: none; }
+  .cx-th, .cx-escalonado .cx-a { opacity: 1; transform: none; }
   .cx-venn .cx-c1, .cx-venn .cx-c2, .cx-venn .cx-c3 { opacity: .75; } .cx-venn .cx-centro, .cx-venn .cx-lbl, .cx-helada .cx-marca { opacity: 1; transform: none; }
 }
 @media print {
   .cx-controles { display: none; }
+  .cx-escalonado .cx-a { opacity: 1; transform: none; }
   .cx-th { opacity: 1; transform: none; } .cx-th .cx-det { max-height: none; margin-top: .35rem; }
 }
