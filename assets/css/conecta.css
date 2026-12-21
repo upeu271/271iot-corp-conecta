@@ -276,6 +276,85 @@
 .cx-btn.cx-elegido { outline: 3px solid var(--cx-ambar); outline-offset: 1px; }
 
 /* --------------------------------------------------------------------------
+   14. Deslizador de umbral (S11)
+   -------------------------------------------------------------------------- */
+.cx-deslizador .cx-etq { font-size: 11px; fill: var(--cx-suave) !important; }
+.cx-deslizador .cx-eje { stroke: var(--cx-suave); stroke-width: 1; }
+.cx-deslizador .cx-zona { fill: var(--cx-frio); opacity: .18; }
+.cx-deslizador .cx-corte { stroke: var(--cx-ambar); stroke-width: 3; stroke-dasharray: 6 4; }
+.cx-deslizador .cx-pt { stroke: #fff; stroke-width: 2; transition: fill .12s ease; }
+.cx-deslizador .cx-vp { fill: var(--cx-verde); } .cx-deslizador .cx-fn { fill: var(--cx-rojo); }
+.cx-deslizador .cx-fp { fill: var(--cx-ambar); } .cx-deslizador .cx-vn { fill: #b0bec5; }
+.cx-deslizador input[type=range] { width: 100%; accent-color: var(--cx-ambar); cursor: pointer; }
+.cx-deslizador .cx-pregunta { font-size: .8rem; font-weight: 700; text-align: center; }
+.cx-deslizador .cx-valor { color: var(--md-primary-fg-color, #3f51b5); }
+.cx-cuentas { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: .5rem; margin-top: .5rem; }
+.cx-cuentas div { border-radius: 10px; padding: .4rem .6rem; font-size: .7rem; background: var(--md-default-bg-color, #fff); border-left: 6px solid #b0bec5; }
+.cx-cuentas b { display: block; font-size: 1.3rem; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.cx-cuentas .cx-vp { border-color: var(--cx-verde); } .cx-cuentas .cx-fp { border-color: var(--cx-ambar); } .cx-cuentas .cx-fn { border-color: var(--cx-rojo); }
+
+/* --------------------------------------------------------------------------
+   15. Flujo de datos en vivo (S12)
+   -------------------------------------------------------------------------- */
+.cx-stream .cx-rejilla-d { display: grid; grid-template-columns: 3.8rem repeat(var(--cx-cols, 10), minmax(1.95rem, 1fr)); gap: 3px; overflow-x: auto; font-size: .66rem; }
+.cx-stream .cx-cab { font-weight: 700; align-self: center; font-size: .64rem; line-height: 1.2; }
+.cx-stream .cx-cel-d { min-height: 2.3rem; border-radius: 6px; display: grid; place-items: center; text-align: center; line-height: 1.15;
+  background: var(--md-default-bg-color, #fff); border: 2px solid var(--cx-borde); opacity: .12; transition: opacity .25s ease, background .2s ease, border-color .2s ease; }
+.cx-stream .cx-cel-d small { display: block; color: var(--cx-suave); font-size: .56rem; }
+.cx-stream .cx-cel-d.cx-ver { opacity: 1; }
+.cx-stream .cx-cel-d.cx-en-ventana { border-color: var(--md-primary-fg-color, #3f51b5); background: var(--cx-azul-claro); color: #111; }
+.cx-stream .cx-cel-d.cx-alarma.cx-ver { background: #fdecea; border-color: var(--cx-rojo); }
+.cx-stream .cx-resumen { opacity: 0; transition: opacity .4s ease; }
+.cx-stream.cx-fin .cx-resumen { opacity: 1; }
+
+/* --------------------------------------------------------------------------
+   16. Convolución (S13)
+   -------------------------------------------------------------------------- */
+.cx-conv .cx-tres { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: .6rem 1rem; }
+.cx-conv .cx-tres > div { text-align: center; font-size: .7rem; font-weight: 700; }
+.cx-conv .cx-op { font-size: 1.3rem; font-weight: 900; color: var(--cx-ambar); }
+.cx-img, .cx-ker, .cx-mapa { display: grid; grid-template-columns: repeat(var(--cx-n), 1.55rem); gap: 2px; margin-top: .3rem; }
+.cx-img div, .cx-ker div, .cx-mapa div { width: 1.55rem; height: 1.55rem; border-radius: 3px; display: grid; place-items: center; font-size: .62rem; font-weight: 700;
+  background: #37474f; color: #fff; transition: background .15s ease, box-shadow .15s ease; }
+.cx-img div.cx-claro { background: #eceff1; }
+.cx-img div.cx-foco { box-shadow: inset 0 0 0 3px var(--cx-ambar); }
+.cx-ker div, .cx-mapa div { background: var(--md-default-bg-color, #fff); color: #111; border: 1px solid var(--cx-borde); }
+.cx-ker div.cx-pos, .cx-mapa div.cx-pos { background: #bbdefb; }
+.cx-ker div.cx-neg, .cx-mapa div.cx-neg { background: #ffcdd2; }
+.cx-mapa div.cx-cero-c { background: #f5f5f5; }
+.cx-mapa div.cx-foco { box-shadow: 0 0 0 3px var(--cx-ambar); }
+
+/* --------------------------------------------------------------------------
+   17. Galería de cámara (S13): clic para ver la realidad
+   -------------------------------------------------------------------------- */
+.cx-galeria { display: grid; grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr)); gap: .7rem; }
+.cx-foto { position: relative; cursor: pointer; border-radius: 10px; overflow: hidden; border: 3px solid var(--cx-borde); background: #263238; transition: border-color .15s ease; }
+.cx-foto:hover { border-color: var(--md-primary-fg-color, #3f51b5); }
+.cx-foto .cx-escena { height: 6.2rem; display: grid; place-items: center; font-size: 2.6rem; filter: grayscale(.5) brightness(.85); }
+.cx-foto.cx-noche .cx-escena { background: radial-gradient(#4b6455, #142019); filter: grayscale(1) brightness(1.1); }
+.cx-foto.cx-dia .cx-escena { background: linear-gradient(#90caf9 45%, #a5d6a7 45%); }
+.cx-foto .cx-etiqueta { position: absolute; top: .3rem; left: .3rem; background: rgba(249,168,37,.95); color: #111; font-size: .6rem; font-weight: 800; border-radius: 4px; padding: .1rem .35rem; }
+.cx-foto .cx-hora { position: absolute; top: .3rem; right: .35rem; color: #fff; font-size: .56rem; font-family: var(--md-code-font-family, monospace); }
+.cx-foto .cx-real { background: var(--md-default-bg-color, #fff); font-size: .66rem; line-height: 1.35; padding: .35rem .5rem; min-height: 2.6rem; }
+.cx-foto .cx-real span { display: none; }
+.cx-foto .cx-real::before { content: "👆 toca para ver qué había"; color: var(--cx-suave); }
+.cx-foto.cx-revelada .cx-real::before { content: none; }
+.cx-foto.cx-revelada .cx-real span { display: block; }
+.cx-foto.cx-revelada.cx-error { border-color: var(--cx-rojo); }
+.cx-foto.cx-revelada.cx-bien { border-color: var(--cx-verde); }
+
+/* --------------------------------------------------------------------------
+   18. Mesa redonda (S14): asientos [data-sel] dentro de un SVG
+   -------------------------------------------------------------------------- */
+.cx-mesa svg [data-sel] { cursor: pointer; }
+.cx-mesa svg [data-sel] circle { fill: var(--md-default-bg-color, #fff); stroke: var(--cx-borde); stroke-width: 3; transition: stroke .12s ease, fill .12s ease; }
+.cx-mesa svg [data-sel]:hover circle { stroke: var(--md-primary-fg-color, #3f51b5); }
+.cx-mesa svg [data-sel].cx-elegido circle { stroke: var(--cx-ambar); stroke-width: 5; fill: var(--cx-ambar-claro); }
+.cx-mesa svg [data-sel].cx-elegido text { fill: #111; }
+.cx-mesa .cx-info { border-left: 4px solid var(--cx-ambar); background: var(--md-default-bg-color, #fff); border-radius: 8px; padding: .5rem .8rem; font-size: .76rem; margin-top: .5rem; }
+.cx-mesa .cx-info b { color: var(--md-primary-fg-color, #3f51b5); }
+
+/* --------------------------------------------------------------------------
    Accesibilidad: sin animaciones si el usuario lo pide
    -------------------------------------------------------------------------- */
 @media (prefers-reduced-motion: reduce) {
@@ -291,4 +370,6 @@
   .cx-barra .cx-pista i { transform: none; } .cx-barra .cx-val { opacity: 1; }
   .cx-secuencia .cx-marca { opacity: 1; transform: none; }
   .cx-th { opacity: 1; transform: none; } .cx-th .cx-det { max-height: none; margin-top: .35rem; }
+  .cx-stream .cx-cel-d, .cx-stream .cx-resumen { opacity: 1; }
+  .cx-foto .cx-real span { display: block; } .cx-foto .cx-real::before { content: none; }
 }

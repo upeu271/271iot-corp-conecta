@@ -491,6 +491,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="1. Componentes del producto">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#11-estructura-de-la-documentacion-tecnica" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.1 Estructura de la documentación técnica
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -1242,6 +1259,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="1. Componentes del producto">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#11-estructura-de-la-documentacion-tecnica" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.1 Estructura de la documentación técnica
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -1303,15 +1337,76 @@
 </thead>
 <tbody>
 <tr>
-<td>{{COMPONENTE}}</td>
-<td>{{ROL}}</td>
-<td>{{S}}</td>
+<td>Red de sensores y actuadores de la Unidad 2</td>
+<td>Mide, comunica con seguridad y actúa.</td>
+<td>S6-S9</td>
+</tr>
+<tr>
+<td>Modelo de IA con el dataset propio</td>
+<td>Predice, clasifica o agrupa; supera una referencia simple con datos que no vio.</td>
+<td>S11</td>
+</tr>
+<tr>
+<td>Procesamiento en tiempo real en el borde</td>
+<td>Valida los datos y detecta el evento de la invención sin depender de internet.</td>
+<td>S12</td>
+</tr>
+<tr>
+<td>Visión por computadora, si la invención la requiere</td>
+<td>Detecta en imágenes lo que los sensores no ven, sin enviar las imágenes.</td>
+<td>S13</td>
+</tr>
+<tr>
+<td>Dashboard web publicado</td>
+<td>Integra lecturas, predicciones, eventos, detecciones, control y latido.</td>
+<td>S7-S13</td>
+</tr>
+<tr>
+<td>Inventario de datos, matriz normativa y tabla de impacto</td>
+<td>Demuestran el cumplimiento legal y el diseño responsable.</td>
+<td>S14</td>
+</tr>
+<tr>
+<td>Póster de las jornadas de investigación</td>
+<td>Comunica el problema, la solución y los resultados.</td>
+<td>S15</td>
+</tr>
+<tr>
+<td>Borrador del documento técnico de patente</td>
+<td>Memoria descriptiva, reivindicaciones, dibujos, resumen y tabla de correspondencia.</td>
+<td>S11-S14</td>
 </tr>
 </tbody>
 </table>
+<p><em>Nota.</em> Según el sílabo, cada equipo implementa en profundidad solo la técnica de inteligencia que su invención requiere y sustenta por escrito por qué esa y no las restantes.</p>
 <p><strong>Figura 1. Producto de la unidad completo</strong></p>
-<pre class="mermaid"><code>flowchart TB
-    A["{{COMPONENTE}}"] --&gt; B["{{COMPONENTE}}"]</code></pre>
+<div class="cx-figura cx-escalonado">
+<div class="cx-pilas">
+<div class="cx-pila">
+<h4>Producto final de CONECTA, en capas</h4>
+<div class="cx-capa cx-k1 cx-a" style="--i:0"><b>Percepción y actuación</b>Nodos con <code>DHT22</code> y <code>DS18B20</code>, cámara del celular y relé de riego</div>
+<div class="cx-capa cx-k2 cx-a" style="--i:1"><b>Red</b>ESP-NOW en la parcela; MQTT con TLS y credenciales por cliente hacia la nube</div>
+<div class="cx-capa cx-k3 cx-a" style="--i:2"><b>Procesamiento</b>Ventana y modelo en el gateway; detector en el celular; <code>predictor.py</code> e historial</div>
+<div class="cx-capa cx-k4 cx-a" style="--i:3"><b>Aplicación</b><code>conecta-web</code> con lecturas, predicción, eventos, cámara, riego y latido</div>
+<div class="cx-capa cx-k5 cx-a" style="--i:4"><b>Gestión, seguridad y normativa</b>OTA, LWT, secretos fuera del código, inventario de datos y privacidad desde el diseño</div>
+</div>
+</div>
+<div class="cx-controles"><button class="cx-btn cx-sec" data-cx="repetir">↻ Repetir</button></div>
+<div class="cx-nota"><i>Nota.</i> Ejemplo del proyecto de referencia. Cada equipo reemplaza los componentes por los de su invención.</div>
+</div>
+
+<h3 id="11-estructura-de-la-documentacion-tecnica">1.1 Estructura de la documentación técnica<a class="headerlink" href="#11-estructura-de-la-documentacion-tecnica" title="Permanent link">&para;</a></h3>
+<ol>
+<li><strong>Problema y solución:</strong> problema real, usuarios y propuesta de valor.</li>
+<li><strong>Arquitectura:</strong> diagrama en capas actualizado y justificación de cada decisión.</li>
+<li><strong>Inteligencia artificial:</strong> dataset, técnica elegida frente a las alternativas, evaluación y error frente a la referencia (S11).</li>
+<li><strong>Tiempo real:</strong> evento, ventana, regla o modelo en el borde y prueba simulada (S12).</li>
+<li><strong>Visión por computadora:</strong> prueba de aciertos y límites, o la justificación de por qué la invención no la usa (S13).</li>
+<li><strong>Seguridad, normativa e impacto:</strong> matriz de riesgos (S8), inventario de datos, matriz normativa y tabla de impacto (S14).</li>
+<li><strong>Puesta en marcha y registro de incidencias:</strong> actualizados desde la Unidad 2.</li>
+<li><strong>Póster:</strong> versión presentada en las jornadas.</li>
+</ol>
+<p><strong>Anexo confidencial</strong>, solo en el PDF al docente: borrador del documento técnico de patente con la tabla de correspondencia entre reivindicaciones, figuras y evidencia física del prototipo.</p>
 <h2 id="2-rubrica-de-evaluacion">2. Rúbrica de evaluación<a class="headerlink" href="#2-rubrica-de-evaluacion" title="Permanent link">&para;</a></h2>
 <!-- Los criterios se copian carácter por carácter del sílabo; toda desviación se justifica en prosa. -->
 <p><strong>Tabla 2. Rúbrica de evaluación</strong></p>
@@ -1331,52 +1426,52 @@
 <tbody>
 <tr>
 <td>1. Innovación y relevancia: pertinencia y originalidad de la solución propuesta en función del problema identificado.</td>
-<td style="text-align: right;">{{PESO}}</td>
+<td style="text-align: right;">20</td>
 <td>CE0XX-N{{N}}</td>
-<td>{{A}}</td>
-<td>{{B}}</td>
-<td>{{C}}</td>
-<td>{{D}}</td>
+<td>La solución responde a un problema real con evidencia propia y se distingue del estado de la técnica.</td>
+<td>Solución pertinente con diferencias poco sustentadas.</td>
+<td>Solución genérica o poco relacionada con el problema.</td>
+<td>Sin problema identificado.</td>
 <td style="text-align: right;"></td>
 </tr>
 <tr>
 <td>2. Integración de seguridad: aplicación de estrategias y protocolos de seguridad en la solución IoT.</td>
-<td style="text-align: right;">{{PESO}}</td>
+<td style="text-align: right;">20</td>
 <td>CE0XX-N{{N}}</td>
-<td>{{A}}</td>
-<td>{{B}}</td>
-<td>{{C}}</td>
-<td>{{D}}</td>
+<td>TLS y credenciales por cliente, secretos fuera del código, validación de datos y privacidad desde el diseño, todo demostrado en vivo.</td>
+<td>Falta uno de los elementos.</td>
+<td>Faltan dos o más.</td>
+<td>Sin medidas de seguridad.</td>
 <td style="text-align: right;"></td>
 </tr>
 <tr>
 <td>3. Calidad técnica y funcionalidad: funcionamiento correcto del prototipo y coherencia en la integración de todos los componentes.</td>
-<td style="text-align: right;">{{PESO}}</td>
+<td style="text-align: right;">20</td>
 <td>CE0XX-N{{N}}</td>
-<td>{{A}}</td>
-<td>{{B}}</td>
-<td>{{C}}</td>
-<td>{{D}}</td>
+<td>Supera las cinco pruebas en vivo de la S15 con un sistema integrado.</td>
+<td>Supera cuatro pruebas.</td>
+<td>Supera dos o tres.</td>
+<td>Supera una o ninguna.</td>
 <td style="text-align: right;"></td>
 </tr>
 <tr>
 <td>4. Informe y presentación: calidad del documento técnico, del póster de las jornadas de investigación, claridad en la exposición y capacidad de argumentación sobre las decisiones de diseño.</td>
-<td style="text-align: right;">{{PESO}}</td>
+<td style="text-align: right;">20</td>
 <td>CE0XX-N{{N}}</td>
-<td>{{A}}</td>
-<td>{{B}}</td>
-<td>{{C}}</td>
-<td>{{D}}</td>
+<td>Documento técnico completo con tabla de correspondencia, póster claro y decisiones defendidas con datos.</td>
+<td>Documento y póster con omisiones menores.</td>
+<td>Documento incompleto o póster poco claro.</td>
+<td>Sin documento técnico o sin póster.</td>
 <td style="text-align: right;"></td>
 </tr>
 <tr>
 <td>5. Sustentación</td>
-<td style="text-align: right;">{{PESO}}</td>
+<td style="text-align: right;">20</td>
 <td>CG</td>
-<td>{{A}}</td>
-<td>{{B}}</td>
-<td>{{C}}</td>
-<td>{{D}}</td>
+<td>Cumple los seis subaspectos de la Tabla 3.</td>
+<td>Cumple cuatro o cinco.</td>
+<td>Cumple dos o tres.</td>
+<td>Cumple uno o ninguno.</td>
 <td style="text-align: right;"></td>
 </tr>
 </tbody>
@@ -1418,7 +1513,44 @@
 </tbody>
 </table>
 <h2 id="3-trazabilidad">3. Trazabilidad<a class="headerlink" href="#3-trazabilidad" title="Permanent link">&para;</a></h2>
-<p>{{TRAZABILIDAD_CON_SILABO_Y_MALLA}}</p>
+<p><strong>Tabla 4. Del sílabo a la evidencia</strong></p>
+<table>
+<thead>
+<tr>
+<th>Criterio del sílabo</th>
+<th>Evidencia en el producto</th>
+<th>Sesiones</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Innovación y relevancia</td>
+<td>Problema con datos propios, estado de la técnica, reivindicaciones y tabla de impacto.</td>
+<td>S11, S12, S13, S14</td>
+</tr>
+<tr>
+<td>Integración de seguridad</td>
+<td>Broker privado con TLS, validación en el borde, etiquetas en vez de imágenes, inventario de datos.</td>
+<td>S8, S12, S13, S14</td>
+</tr>
+<tr>
+<td>Calidad técnica y funcionalidad</td>
+<td>Aplicación integrada con IA y las cinco pruebas en vivo.</td>
+<td>S11, S12, S13, S15</td>
+</tr>
+<tr>
+<td>Informe y presentación</td>
+<td>Documentación técnica, póster y borrador del documento técnico de patente.</td>
+<td>S14, S15</td>
+</tr>
+<tr>
+<td>Sustentación</td>
+<td>Subaspectos de la Tabla 3.</td>
+<td>S15, S16</td>
+</tr>
+</tbody>
+</table>
+<p><em>Nota.</em> Criterios: sílabo, sección V (Unidad 3). Pesos (sílabo, sección VII): 25% en la evaluación del producto y 10% en la evaluación de sesiones.</p>
 
 
 
