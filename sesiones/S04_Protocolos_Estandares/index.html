@@ -2032,28 +2032,32 @@ con numeración continua; contenido adaptado de terceros lleva "*Nota.* Adaptado
 </table>
 <h3 id="16-motivacion-de-la-sesion">1.6 Motivación de la sesión<a class="headerlink" href="#16-motivacion-de-la-sesion" title="Permanent link">&para;</a></h3>
 <h4 id="161-caso-la-alerta-que-llego-tarde">1.6.1 Caso: la alerta que llegó tarde<a class="headerlink" href="#161-caso-la-alerta-que-llego-tarde" title="Permanent link">&para;</a></h4>
-<p>Un equipo terminó su estación: el nodo guarda cada lectura en el servidor y una aplicación del celular avisa cuando la temperatura baja de 2 °C. Para no gastar los datos móviles del productor, la aplicación <strong>pregunta al servidor cada 30 minutos</strong>. Esa noche la temperatura cruzó los 2 °C a las 23:05, pero la aplicación recién preguntó a las 23:30 (Figura 1). El servidor tenía el dato. Nadie se lo <strong>llevó</strong> al celular a tiempo.</p>
-<p><strong>Figura 1. Veinticinco minutos entre el dato y la alerta</strong></p>
-<div class="cx-figura cx-helada" data-duracion="6" data-horas="18:00,18:30,19:00,19:30,20:00,20:30,21:00,21:30,22:00,22:30,23:00,23:30,00:00,00:30,01:00">
-<svg viewBox="0 0 620 270" role="img" aria-label="La temperatura cruza el umbral de 2 °C a las 23:05; la aplicación, que consulta cada 30 minutos, recién avisa a las 23:30">
-<rect class="cx-zona-helada" x="50" y="164" width="540" height="72"/>
-<line class="cx-rejilla" x1="50" y1="44" x2="590" y2="44"/><line class="cx-rejilla" x1="50" y1="104" x2="590" y2="104"/><line class="cx-rejilla" x1="50" y1="224" x2="590" y2="224"/>
-<line class="cx-cero" x1="50" y1="164" x2="590" y2="164"/>
-<line x1="50" y1="140" x2="590" y2="140" stroke="#f9a825" stroke-width="2" stroke-dasharray="7 5"/>
-<line class="cx-eje" x1="50" y1="20" x2="50" y2="236"/><line class="cx-eje" x1="50" y1="236" x2="590" y2="236"/>
-<text class="cx-etq" x="44" y="48" text-anchor="end">10 °C</text><text class="cx-etq" x="44" y="108" text-anchor="end">5 °C</text><text class="cx-etq" x="44" y="168" text-anchor="end">0 °C</text><text class="cx-etq" x="44" y="228" text-anchor="end">−5 °C</text>
-<text class="cx-etq" x="50" y="254" text-anchor="middle">18:00</text><text class="cx-etq" x="127.1" y="254" text-anchor="middle">19:00</text><text class="cx-etq" x="204.3" y="254" text-anchor="middle">20:00</text><text class="cx-etq" x="281.4" y="254" text-anchor="middle">21:00</text><text class="cx-etq" x="358.6" y="254" text-anchor="middle">22:00</text><text class="cx-etq" x="435.7" y="254" text-anchor="middle">23:00</text><text class="cx-etq" x="512.9" y="254" text-anchor="middle">00:00</text><text class="cx-etq" x="590" y="254" text-anchor="middle">01:00</text>
-<text class="cx-etq" x="56" y="156">umbral de alerta: 2 °C</text>
-<text class="cx-etq" x="585" y="230" text-anchor="end">❄ zona de helada</text>
-<g font-size="10"><text x="50" y="32" text-anchor="middle">📱</text><text x="88.6" y="32" text-anchor="middle">📱</text><text x="127.1" y="32" text-anchor="middle">📱</text><text x="165.7" y="32" text-anchor="middle">📱</text><text x="204.3" y="32" text-anchor="middle">📱</text><text x="242.9" y="32" text-anchor="middle">📱</text><text x="281.4" y="32" text-anchor="middle">📱</text><text x="320" y="32" text-anchor="middle">📱</text><text x="358.6" y="32" text-anchor="middle">📱</text><text x="397.1" y="32" text-anchor="middle">📱</text><text x="435.7" y="32" text-anchor="middle">📱</text></g>
-<path class="cx-curva" d="M50,56 L127.1,80 L204.3,99.2 L281.4,114.8 L358.6,128 L435.7,138.8 L512.9,152 L590,164"/>
-<g class="cx-marca" data-t="0.73"><line x1="442.7" y1="40" x2="442.7" y2="236" stroke="#c62828" stroke-width="2"/><circle cx="442.7" cy="140" r="5" fill="#c62828"/><text x="436" y="72" font-size="12" font-weight="700" text-anchor="end" fill="#c62828">23:05 · cruza 2 °C</text><text x="436" y="88" font-size="11" text-anchor="end">el servidor ya lo sabe</text></g>
-<g class="cx-marca" data-t="0.79"><line x1="474.3" y1="40" x2="474.3" y2="236" stroke="#f9a825" stroke-width="2"/><text x="474.3" y="32" font-size="13" text-anchor="middle">🔔</text><text x="481" y="72" font-size="12" font-weight="700">23:30 · 📱 pregunta</text><text x="481" y="88" font-size="11">y recién avisa</text></g>
-<g class="cx-marca" data-t="0.86"><line x1="442.7" y1="196" x2="474.3" y2="196" stroke="#111" stroke-width="2"/><line x1="442.7" y1="190" x2="442.7" y2="202" stroke="#111" stroke-width="2"/><line x1="474.3" y1="190" x2="474.3" y2="202" stroke="#111" stroke-width="2"/><text x="481" y="201" font-size="12" font-weight="700">25 min tarde</text></g>
-<text class="cx-reloj" x="590" y="16" text-anchor="end">🕒 18:00</text>
-</svg>
+<p>Dos equipos terminaron su estación. Ambos guardan cada lectura en un servidor y avisan al celular del productor cuando la temperatura baja de 2 °C. La única diferencia es <strong>cómo</strong> llega el aviso: la aplicación del equipo A <strong>pregunta</strong> al servidor cada 30 minutos para ahorrar datos móviles; la del equipo B queda <strong>suscrita</strong> y el aviso le llega solo. Esa noche la temperatura cruzó los 2 °C a las 23:05. Mira qué pasó en cada celular (Figura 1).</p>
+<p><strong>Figura 1. La misma alerta en dos celulares</strong></p>
+<div class="cx-figura cx-secuencia" data-duracion="7" data-horas="22:30,22:35,22:40,22:45,22:50,22:55,23:00,23:05,23:10,23:15,23:20,23:25,23:30,23:35,23:40,23:45">
+<div class="cx-reloj">🕒 22:30</div>
+<div class="cx-dos">
+<div>
+<div class="cx-col-tit">Equipo A<small>la app pregunta cada 30 min</small></div>
+<div class="cx-cel">
+<div class="cx-notif cx-gris cx-marca" data-t="0"><small>22:30</small><b>Consulta al servidor</b>3,0 °C · sin alerta</div>
+<div class="cx-notif cx-gris cx-marca" data-t="0.4"><small>23:00</small><b>Consulta al servidor</b>2,1 °C · sin alerta</div>
+<div class="cx-notif cx-alerta cx-marca" data-t="0.8"><small>23:30</small><b>🔔 Alerta de helada</b>1,6 °C. Activa la protección.</div>
+<div class="cx-notif cx-marca" data-t="0.87"><small>23:35</small><b>Productor</b>¿Recién? Ya pasó media hora…</div>
+</div>
+</div>
+<div>
+<div class="cx-col-tit">Equipo B<small>la app está suscrita</small></div>
+<div class="cx-cel">
+<div class="cx-notif cx-gris cx-marca" data-t="0"><small>22:30</small><b>Conectada</b>Esperando avisos del nodo</div>
+<div class="cx-notif cx-alerta cx-marca" data-t="0.47"><small>23:05</small><b>🔔 Alerta de helada</b>1,9 °C. Activa la protección.</div>
+<div class="cx-notif cx-ok cx-marca" data-t="0.55"><small>23:08</small><b>Productor</b>Riego antihelada encendido ✔</div>
+</div>
+</div>
+</div>
+<div class="cx-pie cx-marca" data-t="0.9">El dato existía a las 23:05 en los dos servidores. Diferencia: 25 minutos.</div>
 <div class="cx-controles"><button class="cx-btn" data-cx="repetir">↻ Ver la noche otra vez</button></div>
-<div class="cx-nota"><i>Nota.</i> 📱 = la aplicación pregunta al servidor (cada 30 minutos). Datos ilustrativos, elaborados para explicar el caso.</div>
+<div class="cx-nota"><i>Nota.</i> Datos ilustrativos, elaborados para explicar el caso.</div>
 </div>
 
 <p><strong>Preguntas de análisis</strong></p>
@@ -2063,7 +2067,7 @@ con numeración continua; contenido adaptado de terceros lleva "*Nota.* Adaptado
 </ol>
 <p><strong>Comprensión</strong></p>
 <ol>
-<li>¿De qué depende el retraso de la alerta?</li>
+<li>¿Por qué el celular B se enteró antes, si los dos servidores tenían el mismo dato?</li>
 <li>Si la aplicación preguntara cada minuto, ¿qué ganas y qué pierdes?</li>
 </ol>
 <h3 id="17-ubicacion-en-el-curso">1.7 Ubicación en el curso<a class="headerlink" href="#17-ubicacion-en-el-curso" title="Permanent link">&para;</a></h3>
