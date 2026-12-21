@@ -149,7 +149,7 @@ Lectura del diagrama: a la izquierda, lo que se mide; al centro, quien decide; a
 
 <div class="cx-figura cx-escalonado">
 <div class="cx-cadena">
-<div class="cx-eslabon cx-a" style="--i:0"><span class="cx-emoji">🌡️</span><b>Fenómeno</b>El aire está a 4 °C.</div>
+<div class="cx-eslabon cx-a" style="--i:0"><span class="cx-emoji">🌡️</span><b>Fenómeno</b>El aire está a 4&nbsp;°C.</div>
 <div class="cx-flecha cx-a" style="--i:1">→</div>
 <div class="cx-eslabon cx-a" style="--i:1"><span class="cx-emoji">🧲</span><b>Transductor</b>Una propiedad eléctrica cambia con la temperatura.</div>
 <div class="cx-flecha cx-a" style="--i:2">→</div>
