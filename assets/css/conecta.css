@@ -254,7 +254,7 @@
 /* Consola */
 .cx-consola { background: #102027; color: #d7ffd9; border-radius: 10px; padding: .6rem .7rem; min-height: 12rem;
   font-family: var(--md-code-font-family, monospace); font-size: .64rem; line-height: 1.55; }
-.cx-consola .cx-marca { display: block; }
+.cx-consola .cx-marca { display: block; margin-bottom: .3rem; padding-left: 1.2em; text-indent: -1.2em; }
 .cx-consola .cx-err { color: #ff8a80; } .cx-consola .cx-av { color: #ffe082; } .cx-consola .cx-bien { color: #b9f6ca; font-weight: 700; }
 /* Chat */
 .cx-chat { display: flex; flex-direction: column; gap: .4rem; background: var(--cx-fondo); border-radius: 12px; padding: .7rem; }
