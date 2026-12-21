@@ -74,7 +74,7 @@
   <g class="txt">
     <text x="60" y="88" font-size="64" font-weight="800" fill="#ffffff" letter-spacing="3">CONECTA</text>
     <text x="62" y="122" font-size="20" font-weight="600" fill="#ffd54f">Electivo I: Conectividad de las Cosas · 2027-1</text>
-    <text x="62" y="150" font-size="16" fill="#cfe3f7">Alerta temprana de heladas con ESP32, MQTT, nube e inteligencia artificial</text>
+    <text x="62" y="150" font-size="16" fill="#cfe3f7">Sensores, redes, nube e inteligencia artificial con ESP32</text>
   </g>
 
   <!-- Rutas de los datos -->

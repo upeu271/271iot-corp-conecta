@@ -1,6 +1,6 @@
 # Electivo I: Conectividad de las Cosas 2027-1
 
-![CONECTA: un nodo ESP32 mide la helada, el gateway la publica por MQTT, la IA la predice y el celular recibe la alerta](assets/img/portada.svg)
+![CONECTA: un nodo ESP32 mide, el gateway publica por MQTT, la nube y la IA analizan y el celular recibe la alerta](assets/img/portada.svg)
 
 **CONECTA** es una estación IoT de alerta temprana de heladas para el altiplano que se construye sesión a sesión con ESP32, sensores, MQTT, nube e inteligencia artificial. Es el ejemplo del curso: cada equipo aplica las mismas capacidades a su propia invención, con un prototipo funcional, su postulación al Programa Patenta del INDECOPI y el documento técnico de patente.
 

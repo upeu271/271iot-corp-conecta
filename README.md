@@ -1,8 +1,8 @@
 <p align="center">
-  <img src="docs/assets/img/portada.svg" alt="CONECTA: un nodo ESP32 mide la helada, el gateway la publica por MQTT, la IA la predice y el celular recibe la alerta" width="100%" />
+  <img src="docs/assets/img/portada.svg" alt="CONECTA: un nodo ESP32 mide, el gateway publica por MQTT, la nube y la IA analizan y el celular recibe la alerta" width="100%" />
 </p>
 
-<h3 align="center">Estación IoT de alerta temprana de heladas para el altiplano</h3>
+<h3 align="center">Aprende Internet de las Cosas construyendo una invención real:<br />del sensor a la nube y a la inteligencia artificial</h3>
 
 <p align="center">Proyecto de referencia del curso <b>Electivo I: Conectividad de las Cosas</b> · Universidad Peruana Unión · 2027-1</p>
 
@@ -42,9 +42,9 @@
 
 ## Qué es CONECTA
 
-En el altiplano, una helada de madrugada puede arruinar en horas la cosecha de una familia. **CONECTA** es una estación que mide la temperatura en la parcela, avisa **antes** de la helada al celular del productor y, si hace falta, enciende el riego que protege el cultivo, aunque se caiga internet.
+**CONECTA** es el proyecto con el que se aprende el curso: un sistema IoT completo que se construye **sesión a sesión**, con sensores, comunicación inalámbrica, nube, seguridad, actuadores e inteligencia artificial. Con él, cada equipo desarrolla su **propia invención** hasta postularla al Programa Patenta y redactar su documento técnico de patente.
 
-Se construye **sesión a sesión** durante el curso: es el ejemplo con el que cada equipo aprende a construir su propia invención IoT, hasta postularla al Programa Patenta y redactar su documento técnico de patente.
+El caso de ejemplo es la alerta temprana de heladas en el altiplano: medir la temperatura en la parcela, avisar antes al celular del productor y activar el riego aunque se caiga internet. Cada equipo lo reemplaza por el problema real que su invención resuelve.
 
 <table>
   <tr>
