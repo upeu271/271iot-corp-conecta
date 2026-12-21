@@ -1,0 +1,140 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" width="1200" height="420" role="img" aria-labelledby="t d">
+  <title id="t">CONECTA · Electivo I: Conectividad de las Cosas 2027-1</title>
+  <desc id="d">Noche en el altiplano: un nodo ESP32 mide la temperatura que baja, envía la lectura al gateway, que la publica por MQTT en la nube; la inteligencia artificial predice la helada y el celular del productor recibe la alerta.</desc>
+  <defs>
+    <linearGradient id="cielo" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#07142b"/><stop offset=".7" stop-color="#16345a"/><stop offset="1" stop-color="#24507a"/>
+    </linearGradient>
+    <linearGradient id="suelo" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1f3a2c"/><stop offset="1" stop-color="#0f2018"/>
+    </linearGradient>
+    <radialGradient id="luna" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#fffbe6"/><stop offset=".6" stop-color="#fff3c4"/><stop offset="1" stop-color="#fff3c4" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="pantalla" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e3f2fd"/><stop offset="1" stop-color="#ffffff"/>
+    </linearGradient>
+    <style>
+      .txt { font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+      .estrella { fill: #fff; animation: titila 3s ease-in-out infinite; }
+      @keyframes titila { 50% { opacity: .15; } }
+      .copo { fill: #e3f2fd; animation: cae 6s linear infinite; }
+      @keyframes cae { from { transform: translateY(-40px); opacity: 0; } 15% { opacity: .9; } to { transform: translateY(150px); opacity: 0; } }
+      .onda { fill: none; stroke: #4fc3f7; stroke-width: 3; transform-box: fill-box; transform-origin: center; animation: onda 2.4s ease-out infinite; }
+      @keyframes onda { from { transform: scale(.3); opacity: 1; } to { transform: scale(1.6); opacity: 0; } }
+      .ruta { fill: none; stroke: #8fb3d9; stroke-width: 2.5; stroke-dasharray: 7 7; opacity: .7; animation: hormiga 1.1s linear infinite; }
+      @keyframes hormiga { to { stroke-dashoffset: -14; } }
+      .ia { transform-box: fill-box; transform-origin: center; animation: pulso 2s ease-in-out infinite; }
+      @keyframes pulso { 50% { transform: scale(1.12); } }
+      .alerta { animation: alerta 6s ease-in-out infinite; }
+      @keyframes alerta { 0%, 55% { opacity: 0; transform: translateY(8px); } 62%, 92% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+      .mercurio { transform-box: fill-box; transform-origin: bottom; animation: enfria 6s ease-in-out infinite; }
+      @keyframes enfria { 0% { transform: scaleY(1); fill: #e53935; } 60%, 92% { transform: scaleY(.25); fill: #1e88e5; } 100% { transform: scaleY(1); fill: #e53935; } }
+      .bulbo { animation: bulbo 6s ease-in-out infinite; }
+      @keyframes bulbo { 0% { fill: #e53935; } 60%, 92% { fill: #1e88e5; } 100% { fill: #e53935; } }
+      .curva { fill: none; stroke: #c62828; stroke-width: 3; stroke-linecap: round; stroke-dasharray: 120; animation: dibuja 6s ease-in-out infinite; }
+      @keyframes dibuja { 0% { stroke-dashoffset: 120; } 55%, 100% { stroke-dashoffset: 0; } }
+      .led { animation: led 1s steps(1) infinite; }
+      @keyframes led { 50% { fill: #1b5e20; } }
+      @media (prefers-reduced-motion: reduce) { * { animation: none !important; } .alerta { opacity: 1; } }
+    </style>
+  </defs>
+
+  <!-- Cielo, estrellas y luna -->
+  <rect width="1200" height="420" fill="url(#cielo)"/>
+  <g>
+    <circle class="estrella" cx="80" cy="30" r="1.6"/><circle class="estrella" cx="210" cy="190" r="1.3" style="animation-delay:.6s"/>
+    <circle class="estrella" cx="560" cy="40" r="1.8" style="animation-delay:1.2s"/><circle class="estrella" cx="640" cy="200" r="1.2" style="animation-delay:.3s"/>
+    <circle class="estrella" cx="820" cy="30" r="1.5" style="animation-delay:2s"/><circle class="estrella" cx="980" cy="160" r="1.4" style="animation-delay:1.5s"/>
+    <circle class="estrella" cx="1170" cy="200" r="1.6" style="animation-delay:.9s"/><circle class="estrella" cx="440" cy="190" r="1.3" style="animation-delay:2.4s"/>
+    <circle class="estrella" cx="1010" cy="40" r="1.2" style="animation-delay:.2s"/><circle class="estrella" cx="30" cy="200" r="1.4" style="animation-delay:1.8s"/>
+  </g>
+  <circle cx="1110" cy="70" r="60" fill="url(#luna)" opacity=".55"/>
+  <circle cx="1110" cy="70" r="26" fill="#fffbe6"/>
+
+  <!-- Cordillera -->
+  <polygon points="0,300 90,225 160,262 260,190 360,258 450,215 560,280 640,230 760,270 860,200 960,255 1060,215 1200,270 1200,330 0,330" fill="#24466e"/>
+  <polygon points="0,330 120,280 230,305 340,270 470,310 600,285 720,315 840,280 980,312 1100,290 1200,310 1200,330" fill="#1a3352"/>
+  <rect y="328" width="1200" height="92" fill="url(#suelo)"/>
+
+  <!-- Cultivo -->
+  <g fill="#4caf50">
+    <path d="M40,360 q8,-22 16,0 z"/><path d="M75,365 q8,-24 16,0 z"/><path d="M110,358 q8,-20 16,0 z"/>
+    <path d="M250,362 q8,-22 16,0 z"/><path d="M285,366 q8,-24 16,0 z"/><path d="M320,360 q8,-20 16,0 z"/>
+  </g>
+
+  <!-- Copos de escarcha -->
+  <g>
+    <circle class="copo" cx="60" cy="230" r="2.5"/><circle class="copo" cx="130" cy="220" r="2" style="animation-delay:1.5s"/>
+    <circle class="copo" cx="260" cy="235" r="2.5" style="animation-delay:3s"/><circle class="copo" cx="330" cy="225" r="2" style="animation-delay:4.2s"/>
+    <circle class="copo" cx="500" cy="230" r="2.2" style="animation-delay:2.2s"/><circle class="copo" cx="590" cy="225" r="2" style="animation-delay:5s"/>
+  </g>
+
+  <!-- Título -->
+  <g class="txt">
+    <text x="60" y="88" font-size="64" font-weight="800" fill="#ffffff" letter-spacing="3">CONECTA</text>
+    <text x="62" y="122" font-size="20" font-weight="600" fill="#ffd54f">Electivo I: Conectividad de las Cosas · 2027-1</text>
+    <text x="62" y="150" font-size="16" fill="#cfe3f7">Alerta temprana de heladas con ESP32, MQTT, nube e inteligencia artificial</text>
+  </g>
+
+  <!-- Rutas de los datos -->
+  <path id="r1" class="ruta" d="M196,262 Q300,215 420,262"/>
+  <path id="r2" class="ruta" d="M452,240 Q560,150 672,176"/>
+  <path id="r3" class="ruta" d="M800,182 Q880,170 932,232"/>
+  <circle r="7" fill="#ffca28"><animateMotion dur="2s" repeatCount="indefinite"><mpath href="#r1"/></animateMotion></circle>
+  <circle r="7" fill="#ffca28"><animateMotion dur="2s" begin="0.7s" repeatCount="indefinite"><mpath href="#r2"/></animateMotion></circle>
+  <circle r="7" fill="#ff7043"><animateMotion dur="2s" begin="1.4s" repeatCount="indefinite"><mpath href="#r3"/></animateMotion></circle>
+
+  <!-- Nodo ESP32 con sensor -->
+  <g transform="translate(180,240)">
+    <circle class="onda" cx="16" cy="-6" r="26"/>
+    <circle class="onda" cx="16" cy="-6" r="26" style="animation-delay:1.2s"/>
+    <rect x="12" y="20" width="6" height="70" fill="#78909c"/>
+    <rect x="-12" y="0" width="56" height="36" rx="6" fill="#263238" stroke="#4fc3f7" stroke-width="2"/>
+    <rect x="-4" y="8" width="20" height="20" rx="2" fill="#455a64"/>
+    <circle class="led" cx="32" cy="12" r="4" fill="#69f0ae"/>
+    <line x1="38" y1="0" x2="38" y2="-24" stroke="#cfd8dc" stroke-width="3"/>
+    <text class="txt" x="16" y="56" font-size="13" font-weight="700" fill="#e3f2fd" text-anchor="middle">ESP32</text>
+  </g>
+  <!-- Termómetro -->
+  <g transform="translate(120,252)">
+    <rect x="-7" y="0" width="14" height="66" rx="7" fill="#eceff1"/>
+    <rect class="mercurio" x="-3" y="10" width="6" height="52" rx="3" fill="#e53935"/>
+    <circle class="bulbo" cx="0" cy="68" r="11" fill="#e53935" stroke="#eceff1" stroke-width="3"/>
+  </g>
+
+  <!-- Gateway -->
+  <g transform="translate(436,262)">
+    <polygon points="-36,0 0,-28 36,0" fill="#5d4037"/>
+    <rect x="-28" y="0" width="56" height="44" fill="#8d6e63"/>
+    <rect x="-8" y="18" width="16" height="26" fill="#3e2723"/>
+    <rect x="12" y="8" width="11" height="10" fill="#ffe082"/>
+    <line x1="16" y1="-20" x2="16" y2="-44" stroke="#cfd8dc" stroke-width="3"/>
+    <circle cx="16" cy="-46" r="4" fill="#ffca28"/>
+    <text class="txt" x="0" y="64" font-size="13" font-weight="700" fill="#e3f2fd" text-anchor="middle">Gateway</text>
+  </g>
+
+  <!-- Nube con broker e IA -->
+  <g transform="translate(735,175)">
+    <path d="M-70,22 a30,30 0 0 1 8,-50 a38,38 0 0 1 70,-12 a30,30 0 0 1 54,22 a26,26 0 0 1 -6,40 z" fill="#eceff1"/>
+    <text class="txt" x="-2" y="2" font-size="17" font-weight="800" fill="#1a237e" text-anchor="middle">MQTT</text>
+    <text class="txt" x="-2" y="18" font-size="11" fill="#37474f" text-anchor="middle">TLS · broker</text>
+    <g class="ia"><circle cx="52" cy="-38" r="20" fill="#7e57c2"/><text class="txt" x="52" y="-32" font-size="15" font-weight="800" fill="#fff" text-anchor="middle">IA</text></g>
+  </g>
+
+  <!-- Celular con dashboard -->
+  <g transform="translate(940,190)">
+    <rect x="0" y="0" width="140" height="215" rx="20" fill="#263238"/>
+    <rect x="9" y="22" width="122" height="180" rx="8" fill="url(#pantalla)"/>
+    <rect x="52" y="8" width="36" height="6" rx="3" fill="#455a64"/>
+    <text class="txt" x="20" y="44" font-size="12" font-weight="800" fill="#1a237e">conecta-web</text>
+    <text class="txt" x="20" y="78" font-size="26" font-weight="800" fill="#1565c0">-1,2 °C</text>
+    <line x1="20" y1="128" x2="120" y2="128" stroke="#cfd8dc"/>
+    <path class="curva" d="M20,92 L45,98 L70,108 L95,118 L118,126"/>
+    <g class="alerta">
+      <rect x="15" y="140" width="110" height="50" rx="8" fill="#c62828"/>
+      <text class="txt" x="70" y="160" font-size="12" font-weight="800" fill="#fff" text-anchor="middle">ALERTA</text>
+      <text class="txt" x="70" y="178" font-size="11" fill="#fff" text-anchor="middle">helada en 30 min</text>
+    </g>
+  </g>
+</svg>
