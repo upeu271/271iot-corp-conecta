@@ -1,0 +1,9 @@
+site/
+target/
+node_modules/
+.env
+*.log
+~$*
+# Exámenes: no se versionan; libera de forma explícita solo la variante de práctica.
+# Ojo: `mkdocs gh-deploy` desde tu equipo publica lo que haya en docs/, aunque git lo ignore.
+docs/examenes/*

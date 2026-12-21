@@ -1,0 +1,62 @@
+site_name: "CONECTA"
+site_url: "https://upeu271.github.io/271iot-corp-conecta/"
+repo_url: "https://github.com/upeu271/271iot-corp-conecta"
+repo_name: "upeu271/271iot-corp-conecta"
+docs_dir: docs
+
+nav:
+  - Inicio: index.md
+  - Guía de Proyecto Sello:
+      - Guía del proyecto: proyecto-sello/index.md
+      - Brief técnico: proyecto-sello/brief.md
+      - Producto U1: proyecto-sello/u1-producto.md
+      - Producto U2: proyecto-sello/u2-producto.md
+      - Producto U3 / Producto Final: proyecto-sello/u3-producto.md
+      - Matriz de competencias: proyecto-sello/matriz-competencias.md
+  - Sílabo 2027-1: silabo_iot_2027_1.md
+  - "I. Fundamentos de Internet de las Cosas":
+      - "S1 - Introducción a IoT y contextualización": sesiones/S01_Introduccion_IoT.md
+      - "S2 - Componentes y elementos fundamentales de IoT": sesiones/S02_Componentes_Fundamentales.md
+      - "S3 - Arquitectura de referencia en IoT": sesiones/S03_Arquitectura_Referencia.md
+      - "S4 - Protocolos y estándares de comunicación": sesiones/S04_Protocolos_Estandares.md
+      - "S5 - Evaluación de la Unidad I": sesiones/S05_Evaluacion_Unidad_1.md
+  - "II. Tecnologías y servicios en Internet de las Cosas":
+      - "S6 - Tecnologías inalámbricas para IoT": sesiones/S06_Tecnologias_Inalambricas.md
+      - "S7 - Plataformas y servicios en la nube para IoT": sesiones/S07_Nube_Edge_Computing.md
+      - "S8 - Seguridad en IoT": sesiones/S08_Seguridad_IoT.md
+      - "S9 - Gestión de dispositivos y actuadores": sesiones/S09_Gestion_Dispositivos_Actuadores.md
+      - "S10 - Evaluación de la Unidad II": sesiones/S10_Evaluacion_Unidad_2.md
+  - "III. Aplicaciones y seguridad en Internet de las Cosas":
+      - "S11 - Análisis de datos y machine learning aplicados a IoT": sesiones/S11_Analisis_Datos_Machine_Learning.md
+      - "S12 - Análisis de datos en tiempo real con IA": sesiones/S12_Tiempo_Real_IA.md
+      - "S13 - Visión por computadora integrada a IoT": sesiones/S13_Vision_Computadora.md
+      - "S14 - Normativa, ética e impacto del IoT": sesiones/S14_Normativa_Etica_Impacto.md
+      - "S15 - Evaluación de la Unidad III": sesiones/S15_Evaluacion_Unidad_3.md
+      - "S16 - Continuación de la evaluación de la Unidad III": sesiones/S16_Continuacion_Evaluacion.md
+
+theme:
+  name: material
+  custom_dir: overrides
+  language: es
+  features:
+    - navigation.instant
+    - navigation.tracking
+    - navigation.top
+    - content.code.copy
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - pymdownx.magiclink
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - toc:
+      permalink: true
+
+plugins:
+  - search
