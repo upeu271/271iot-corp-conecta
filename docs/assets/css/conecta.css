@@ -45,9 +45,9 @@
    -------------------------------------------------------------------------- */
 .cx-flujo .cx-ruta { fill: none; stroke: var(--cx-borde); stroke-width: 3; stroke-dasharray: 8 8; animation: cx-hormiga 1.2s linear infinite; }
 @keyframes cx-hormiga { to { stroke-dashoffset: -16; } }
-.cx-flujo .cx-paquete { fill: var(--cx-ambar); filter: drop-shadow(0 0 4px var(--cx-ambar)); }
-.cx-flujo .cx-nodo rect { fill: var(--md-default-bg-color, #fff); stroke: var(--cx-borde); stroke-width: 2; rx: 12; transition: all .35s ease; }
-.cx-flujo .cx-nodo { cursor: pointer; transition: transform .35s ease; transform-box: fill-box; transform-origin: center; }
+.cx-flujo .cx-paquete { fill: var(--cx-ambar); stroke: rgba(249,168,37,.35); stroke-width: 6; }
+.cx-flujo .cx-nodo rect { fill: var(--md-default-bg-color, #fff); stroke: var(--cx-borde); stroke-width: 2; rx: 12; transition: fill .12s ease, stroke .12s ease, stroke-width .12s ease; }
+.cx-flujo .cx-nodo { cursor: pointer; transition: transform .15s ease; transform-box: fill-box; transform-origin: center; }
 .cx-flujo .cx-nodo .cx-ico { font-size: 24px; }
 .cx-flujo .cx-nodo .cx-tit { font-size: 15px; font-weight: 700; }
 .cx-flujo .cx-nodo:hover rect { stroke: var(--md-primary-fg-color, #3f51b5); }
@@ -59,6 +59,10 @@
   background: var(--md-default-bg-color, #fff); border-left: 4px solid var(--cx-ambar);
   font-size: .78rem; transition: opacity .3s ease;
 }
+.cx-leyenda.cx-flash { animation: cx-flash .45s ease; }
+@keyframes cx-flash { from { background: var(--cx-ambar-claro); } }
+/* Figuras fuera de pantalla: animaciones en pausa para no gastar CPU */
+.cx-figura.cx-fuera, .cx-figura.cx-fuera * { animation-play-state: paused !important; }
 .cx-leyenda b { color: var(--md-primary-fg-color, #3f51b5); }
 
 /* --------------------------------------------------------------------------
@@ -131,7 +135,7 @@
 .cx-th::before { content: ""; position: absolute; left: -1.35rem; top: .85rem; width: .8rem; height: .8rem; border-radius: 50%;
   background: var(--md-default-bg-color, #fff); border: 3px solid var(--cx-azul); }
 .cx-th .cx-anio { font-weight: 900; color: var(--cx-azul); margin-right: .4rem; }
-.cx-th .cx-det { max-height: 0; overflow: hidden; transition: max-height .4s ease, margin .4s ease; font-size: .76rem; color: var(--cx-suave); }
+.cx-th .cx-det { max-height: 0; overflow: hidden; transition: max-height .25s ease, margin .25s ease; font-size: .76rem; color: var(--cx-suave); }
 .cx-th.cx-abierto .cx-det { max-height: 12rem; margin-top: .35rem; }
 .cx-th .cx-det::before { content: "Por qué importa: "; font-weight: 700; color: var(--cx-texto); }
 
@@ -142,8 +146,9 @@
 .cx-tarjeta { perspective: 900px; height: 10.5rem; cursor: pointer; }
 .cx-tarjeta .cx-cara { position: absolute; inset: 0; border-radius: 12px; padding: .8rem; backface-visibility: hidden;
   display: flex; flex-direction: column; justify-content: center; border: 1px solid var(--cx-borde); }
-.cx-tarjeta .cx-giro { position: relative; width: 100%; height: 100%; transition: transform .7s cubic-bezier(.4,.2,.2,1); transform-style: preserve-3d; }
-.cx-tarjeta:hover .cx-giro, .cx-tarjeta.cx-girada .cx-giro { transform: rotateY(180deg); }
+.cx-tarjeta .cx-giro { position: relative; width: 100%; height: 100%; transition: transform .45s cubic-bezier(.4,.2,.2,1); transform-style: preserve-3d; }
+.cx-tarjeta.cx-girada .cx-giro { transform: rotateY(180deg); }
+.cx-tarjeta:hover .cx-frente { border-color: var(--md-primary-fg-color, #3f51b5); }
 .cx-tarjeta .cx-frente { background: var(--md-default-bg-color, #fff); text-align: center; }
 .cx-tarjeta .cx-frente .cx-emoji { font-size: 2.4rem; line-height: 1.1; }
 .cx-tarjeta .cx-frente b { font-size: .9rem; margin-top: .3rem; }

@@ -49,7 +49,7 @@ Un equipo arma su estación de heladas con el sensor más barato del kit, el `DH
 
 **Figura 1. La misma noche medida por dos sensores**
 
-<div class="cx-figura cx-helada" data-duracion="8" data-horas="18:00,19:00,20:00,21:00,22:00,23:00,00:00,01:00,02:00,03:00,04:00,05:00,06:00">
+<div class="cx-figura cx-helada" data-duracion="6" data-horas="18:00,19:00,20:00,21:00,22:00,23:00,00:00,01:00,02:00,03:00,04:00,05:00,06:00">
 <svg viewBox="0 0 620 270" role="img" aria-label="Dos curvas: el DHT22 baja hasta menos 3,6 °C y el DHT11 se queda en 0 °C desde la 01:12">
 <rect class="cx-zona-helada" x="50" y="164" width="540" height="72"/>
 <line class="cx-rejilla" x1="50" y1="44" x2="590" y2="44"/><line class="cx-rejilla" x1="50" y1="104" x2="590" y2="104"/><line class="cx-rejilla" x1="50" y1="224" x2="590" y2="224"/>

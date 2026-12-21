@@ -57,7 +57,7 @@ En el altiplano, las heladas dañan la papa entre mayo y agosto. El Servicio Nac
 
 **Figura 1. Una noche de helada medida por CONECTA**
 
-<div class="cx-figura cx-helada" data-duracion="8" data-horas="18:00,19:00,20:00,21:00,22:00,23:00,00:00,01:00,02:00,03:00,04:00,05:00,06:00">
+<div class="cx-figura cx-helada" data-duracion="6" data-horas="18:00,19:00,20:00,21:00,22:00,23:00,00:00,01:00,02:00,03:00,04:00,05:00,06:00">
 <svg viewBox="0 0 620 270" role="img" aria-label="Curva de temperatura de 18:00 a 06:00 que baja de 10 °C a menos 3,6 °C; CONECTA avisa a las 22:48 y la helada empieza a la 01:12">
 <rect class="cx-zona-helada" x="50" y="164" width="540" height="72"/>
 <line class="cx-rejilla" x1="50" y1="44" x2="590" y2="44"/><line class="cx-rejilla" x1="50" y1="104" x2="590" y2="104"/><line class="cx-rejilla" x1="50" y1="224" x2="590" y2="224"/>

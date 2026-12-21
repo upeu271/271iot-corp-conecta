@@ -50,7 +50,7 @@ Un equipo conecta su nodo al celular del productor por Bluetooth: el celular rec
 
 **Figura 1. Tres horas sin datos en la peor parte de la noche**
 
-<div class="cx-figura cx-helada" data-duracion="8" data-horas="18:00,19:00,20:00,21:00,22:00,23:00,00:00,01:00,02:00,03:00,04:00,05:00,06:00">
+<div class="cx-figura cx-helada" data-duracion="6" data-horas="18:00,19:00,20:00,21:00,22:00,23:00,00:00,01:00,02:00,03:00,04:00,05:00,06:00">
 <svg viewBox="0 0 620 270" role="img" aria-label="Curva de temperatura con un vacío de 00:30 a 03:30, justo cuando la temperatura baja de 0 °C">
 <rect class="cx-zona-helada" x="50" y="164" width="540" height="72"/>
 <line class="cx-rejilla" x1="50" y1="44" x2="590" y2="44"/><line class="cx-rejilla" x1="50" y1="104" x2="590" y2="104"/><line class="cx-rejilla" x1="50" y1="224" x2="590" y2="224"/>

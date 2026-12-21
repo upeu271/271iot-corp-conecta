@@ -51,7 +51,7 @@ Un equipo terminó su estación: el nodo guarda cada lectura en el servidor y un
 
 **Figura 1. Veinticinco minutos entre el dato y la alerta**
 
-<div class="cx-figura cx-helada" data-duracion="8" data-horas="18:00,18:30,19:00,19:30,20:00,20:30,21:00,21:30,22:00,22:30,23:00,23:30,00:00,00:30,01:00">
+<div class="cx-figura cx-helada" data-duracion="6" data-horas="18:00,18:30,19:00,19:30,20:00,20:30,21:00,21:30,22:00,22:30,23:00,23:30,00:00,00:30,01:00">
 <svg viewBox="0 0 620 270" role="img" aria-label="La temperatura cruza el umbral de 2 °C a las 23:05; la aplicación, que consulta cada 30 minutos, recién avisa a las 23:30">
 <rect class="cx-zona-helada" x="50" y="164" width="540" height="72"/>
 <line class="cx-rejilla" x1="50" y1="44" x2="590" y2="44"/><line class="cx-rejilla" x1="50" y1="104" x2="590" y2="104"/><line class="cx-rejilla" x1="50" y1="224" x2="590" y2="224"/>
