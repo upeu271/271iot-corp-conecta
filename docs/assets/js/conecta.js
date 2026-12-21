@@ -75,7 +75,7 @@
       });
       fig.querySelectorAll(".cx-agua").forEach(function (g) {
         var desde = +(g.dataset.desde || 1), hasta = +(g.dataset.hasta || 0);
-        g.style.transform = "scaleY(" + (desde + (hasta - desde) * p) + ")";
+        g.style.transform = "scaleY(" + Math.max(0, desde + (hasta - desde) * p) + ")";
       });
     }
     function animar() {
