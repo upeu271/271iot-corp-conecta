@@ -61,7 +61,8 @@
   /* ---------------- 2. Curva de temperatura que se dibuja ---------------- */
   function iniciarHelada(fig) {
     var curvas = Array.prototype.slice.call(fig.querySelectorAll(".cx-curva"));
-    var reloj = fig.querySelector(".cx-reloj");
+    var relojes = fig.querySelectorAll(".cx-reloj");
+    function poner(txt) { relojes.forEach(function (r) { r.textContent = "🕒 " + txt; }); }
     var dur = +(fig.dataset.duracion || 7);
     var horas = (fig.dataset.horas || "").split(",");
     var largos = curvas.map(function (c) { return c.getTotalLength(); });
@@ -72,6 +73,10 @@
         c.style.strokeDasharray = largos[k];
         c.style.strokeDashoffset = largos[k] * (1 - p);
       });
+      fig.querySelectorAll(".cx-agua").forEach(function (g) {
+        var desde = +(g.dataset.desde || 1), hasta = +(g.dataset.hasta || 0);
+        g.style.transform = "scaleY(" + (desde + (hasta - desde) * p) + ")";
+      });
     }
     function animar() {
       cancelAnimationFrame(raf);
@@ -80,13 +85,13 @@
         m.style.setProperty("--cx-retraso", (dur * (+m.dataset.t || 0)) + "s");
       });
       reiniciarClase(fig, "cx-play");
-      if (reducir) { fijar(1); if (reloj && horas.length > 1) reloj.textContent = "🕒 " + horas[horas.length - 1]; return; }
+      if (reducir) { fijar(1); if (horas.length > 1) poner(horas[horas.length - 1]); return; }
       var t0 = null;
       function cuadro(ts) {
         if (!t0) t0 = ts;
         var p = Math.min((ts - t0) / (dur * 1000), 1);
         fijar(p);
-        if (reloj && horas.length > 1) reloj.textContent = "🕒 " + horas[Math.min(Math.floor(p * (horas.length - 1) + 0.0001), horas.length - 1)];
+        if (horas.length > 1) poner(horas[Math.min(Math.floor(p * (horas.length - 1) + 0.0001), horas.length - 1)]);
         if (p < 1) raf = requestAnimationFrame(cuadro);
       }
       raf = requestAnimationFrame(cuadro);
@@ -155,9 +160,25 @@
     actualizar();
   }
 
+
+  /* ---------------- 7. Selector: botones que muestran partes de una figura ---------------- */
+  function iniciarSelector(fig) {
+    var botones = fig.querySelectorAll("[data-sel]");
+    function elegir(v) {
+      botones.forEach(function (b) { b.classList.toggle("cx-elegido", b.dataset.sel === v); });
+      fig.querySelectorAll("[data-ver]").forEach(function (el) {
+        el.classList.toggle("cx-on", (" " + el.dataset.ver + " ").indexOf(" " + v + " ") >= 0);
+      });
+    }
+    botones.forEach(function (b) { b.addEventListener("click", function () { elegir(b.dataset.sel); }); });
+    if (botones.length) elegir(fig.dataset.inicial || botones[0].dataset.sel);
+  }
+
   var componentes = [
     [".cx-flujo", iniciarFlujo],
     [".cx-helada", iniciarHelada],
+    [".cx-secuencia", iniciarHelada],
+    [".cx-selector", iniciarSelector],
     [".cx-venn", iniciarReproducible],
     [".cx-escalonado", iniciarReproducible],
     [".cx-timeline", iniciarLinea],

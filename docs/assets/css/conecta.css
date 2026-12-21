@@ -232,17 +232,63 @@
 @keyframes cx-crece { to { transform: scaleX(1); } }
 
 /* --------------------------------------------------------------------------
+   12. Secuencias con reloj (celulares, chat, consola): .cx-secuencia + .cx-marca[data-t]
+   -------------------------------------------------------------------------- */
+.cx-secuencia .cx-marca { opacity: 0; transform: translateY(8px); }
+.cx-secuencia.cx-play .cx-marca { animation: cx-sube .4s ease forwards; animation-delay: var(--cx-retraso, 0s); }
+.cx-secuencia div.cx-reloj { text-align: center; font-weight: 800; font-size: .95rem; margin-bottom: .5rem; font-variant-numeric: tabular-nums; }
+.cx-dos { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 1rem; align-items: start; }
+.cx-col-tit { text-align: center; font-size: .72rem; font-weight: 700; margin-bottom: .35rem; }
+.cx-col-tit small { display: block; font-weight: 400; color: var(--cx-suave); }
+/* Celular */
+.cx-cel { margin: 0 auto; max-width: 15rem; min-height: 18rem; border: 9px solid #263238; border-radius: 28px; padding: 1.1rem .55rem .7rem;
+  background: linear-gradient(#dfe7f1, #f4f7fb); position: relative; }
+.cx-cel::before { content: ""; position: absolute; top: .35rem; left: 50%; width: 3.2rem; height: .32rem; margin-left: -1.6rem; border-radius: 4px; background: #263238; }
+.cx-notif { background: #fff; color: #111; border-radius: 12px; padding: .4rem .55rem; margin-top: .45rem; font-size: .66rem; line-height: 1.35; box-shadow: 0 2px 6px rgba(0,0,0,.12); }
+.cx-notif b { display: block; font-size: .68rem; }
+.cx-notif small { color: #666; float: right; }
+.cx-notif.cx-alerta { border-left: 5px solid var(--cx-rojo); }
+.cx-notif.cx-ok { border-left: 5px solid var(--cx-verde); }
+.cx-notif.cx-gris { opacity: .75; }
+.cx-pie { text-align: center; font-weight: 800; color: var(--cx-rojo); margin-top: .6rem; font-size: .85rem; }
+/* Consola */
+.cx-consola { background: #102027; color: #d7ffd9; border-radius: 10px; padding: .6rem .7rem; min-height: 12rem;
+  font-family: var(--md-code-font-family, monospace); font-size: .64rem; line-height: 1.55; }
+.cx-consola .cx-marca { display: block; }
+.cx-consola .cx-err { color: #ff8a80; } .cx-consola .cx-av { color: #ffe082; } .cx-consola .cx-bien { color: #b9f6ca; font-weight: 700; }
+/* Chat */
+.cx-chat { display: flex; flex-direction: column; gap: .4rem; background: var(--cx-fondo); border-radius: 12px; padding: .7rem; }
+.cx-msg { max-width: 80%; padding: .4rem .65rem; border-radius: 12px; font-size: .7rem; line-height: 1.4; background: #fff; color: #111; box-shadow: 0 1px 3px rgba(0,0,0,.1); }
+.cx-msg b { display: block; font-size: .62rem; color: #555; }
+.cx-msg.cx-der { align-self: flex-end; background: #ffebee; }
+.cx-msg.cx-sis { align-self: center; background: #fff8e1; font-style: italic; text-align: center; }
+/* Tanque */
+.cx-agua { transform-box: fill-box; transform-origin: bottom; }
+
+/* --------------------------------------------------------------------------
+   13. Selector: botones [data-sel] que muestran elementos [data-ver~="valor"]
+   -------------------------------------------------------------------------- */
+.cx-selector svg [data-ver] { opacity: 0; transition: opacity .2s ease, transform .45s ease; }
+.cx-selector svg [data-ver].cx-on { opacity: 1; }
+.cx-selector svg .cx-rango { transform: scale(.15); transform-box: fill-box; transform-origin: center; }
+.cx-selector svg .cx-rango.cx-on { transform: scale(1); }
+.cx-selector .cx-info[data-ver]:not(.cx-on) { display: none; }
+.cx-btn.cx-elegido { outline: 3px solid var(--cx-ambar); outline-offset: 1px; }
+
+/* --------------------------------------------------------------------------
    Accesibilidad: sin animaciones si el usuario lo pide
    -------------------------------------------------------------------------- */
 @media (prefers-reduced-motion: reduce) {
   .cx-figura *, .cx-th, .cx-tarjeta .cx-giro { animation: none !important; transition: none !important; }
   .cx-th, .cx-escalonado .cx-a { opacity: 1; transform: none; }
   .cx-barra .cx-pista i { transform: none; } .cx-barra .cx-val { opacity: 1; }
+  .cx-secuencia .cx-marca { opacity: 1; transform: none; }
   .cx-venn .cx-c1, .cx-venn .cx-c2, .cx-venn .cx-c3 { opacity: .75; } .cx-venn .cx-centro, .cx-venn .cx-lbl, .cx-helada .cx-marca { opacity: 1; transform: none; }
 }
 @media print {
   .cx-controles { display: none; }
   .cx-escalonado .cx-a { opacity: 1; transform: none; }
   .cx-barra .cx-pista i { transform: none; } .cx-barra .cx-val { opacity: 1; }
+  .cx-secuencia .cx-marca { opacity: 1; transform: none; }
   .cx-th { opacity: 1; transform: none; } .cx-th .cx-det { max-height: none; margin-top: .35rem; }
 }
