@@ -38,6 +38,7 @@
       var n = nodos[k];
       n.classList.add("cx-activo");
       if (leyenda) leyenda.innerHTML = "<b>" + (k + 1) + ". " + n.dataset.tit + ":</b> " + n.dataset.info;
+      if (leyenda) reiniciarClase(leyenda, "cx-flash");
       i = k;
     }
     function parar() { clearInterval(temporizador); temporizador = null; var b = fig.querySelector('[data-cx="auto"]'); if (b) b.textContent = "▶ Reproducir recorrido"; }
@@ -53,7 +54,7 @@
       temporizador = setInterval(function () {
         if (i + 1 >= nodos.length) { parar(); mostrar(-1); i = -1; return; }
         mostrar(i + 1);
-      }, 2600);
+      }, 1800);
     });
   }
 
@@ -164,7 +165,22 @@
     [".cx-quiz", iniciarQuiz]
   ];
 
+  /* Pausa las animaciones continuas (CSS y SVG) de las figuras que no se ven. */
+  var vigia = ("IntersectionObserver" in window) ? new IntersectionObserver(function (entradas) {
+    entradas.forEach(function (e) {
+      var fig = e.target, fuera = !e.isIntersecting;
+      fig.classList.toggle("cx-fuera", fuera);
+      fig.querySelectorAll("svg").forEach(function (svg) {
+        if (svg.pauseAnimations) { if (fuera) svg.pauseAnimations(); else svg.unpauseAnimations(); }
+      });
+    });
+  }, { rootMargin: "100px" }) : null;
+
   function iniciar() {
+    if (vigia) document.querySelectorAll(".cx-flujo, .cx-ondas").forEach(function (f) {
+      var fig = f.closest(".cx-figura") || f;
+      if (!fig.dataset.cxVigia) { fig.dataset.cxVigia = "1"; vigia.observe(fig); }
+    });
     componentes.forEach(function (c) {
       document.querySelectorAll(c[0]).forEach(function (el) {
         if (el.dataset.cxListo) return;
