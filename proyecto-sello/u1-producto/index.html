@@ -435,6 +435,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="1. Componentes del producto">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#11-estructura-del-informe-analitico" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.1 Estructura del informe analítico
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -1242,6 +1259,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="1. Componentes del producto">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#11-estructura-del-informe-analitico" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.1 Estructura del informe analítico
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -1303,15 +1337,69 @@
 </thead>
 <tbody>
 <tr>
-<td>{{COMPONENTE}}</td>
-<td>{{ROL}}</td>
-<td>{{S}}</td>
+<td>Nodo sensor (<code>ESP32</code> y sensores definitivos de la invención)</td>
+<td>Mide las variables de la invención y las publica.</td>
+<td>S2, S4</td>
+</tr>
+<tr>
+<td>Broker MQTT (<code>Mosquitto</code>)</td>
+<td>Recibe y reparte los mensajes del nodo.</td>
+<td>S4</td>
+</tr>
+<tr>
+<td>Datalogger (<code>suscriptor.py</code> y <code>SQLite</code>)</td>
+<td>Guarda cada lectura con su hora de llegada.</td>
+<td>S3, S4</td>
+</tr>
+<tr>
+<td>Dataset propio (CSV de 12 horas o más)</td>
+<td>Evidencia de experimentación y base del modelo de IA (Unidad 3).</td>
+<td>S3, S4</td>
+</tr>
+<tr>
+<td>Diagrama de arquitectura en cuatro capas</td>
+<td>Ubica cada componente y su protocolo.</td>
+<td>S3</td>
+</tr>
+<tr>
+<td>Tabla comparativa de protocolos</td>
+<td>Justifica el protocolo con mediciones propias.</td>
+<td>S4</td>
+</tr>
+<tr>
+<td>Reporte de búsqueda de antecedentes</td>
+<td>Estado de la técnica e idea elegida.</td>
+<td>S2, S3, S4</td>
 </tr>
 </tbody>
 </table>
 <p><strong>Figura 1. Producto de la unidad completo</strong></p>
-<pre class="mermaid"><code>flowchart TB
-    A["{{COMPONENTE}}"] --&gt; B["{{COMPONENTE}}"]</code></pre>
+<div class="cx-figura cx-escalonado">
+<div class="cx-pilas">
+<div class="cx-pila">
+<h4>Producto U1 de CONECTA, en capas</h4>
+<div class="cx-capa cx-k1 cx-a" style="--i:0"><b>Percepción</b><code>ESP32</code> con <code>DHT22</code> y <code>DS18B20</code></div>
+<div class="cx-capa cx-k2 cx-a" style="--i:1"><b>Red</b>Wi-Fi y MQTT hacia <code>Mosquitto</code></div>
+<div class="cx-capa cx-k3 cx-a" style="--i:2"><b>Procesamiento</b><code>suscriptor.py</code> y <code>SQLite</code> → dataset CSV</div>
+<div class="cx-capa cx-k4 cx-a" style="--i:3"><b>Aplicación</b>Consulta <code>/api/lecturas</code> y gráfico del dataset</div>
+</div>
+</div>
+<div class="cx-controles"><button class="cx-btn cx-sec" data-cx="repetir">↻ Repetir</button></div>
+<div class="cx-nota"><i>Nota.</i> Ejemplo del proyecto de referencia. Cada equipo reemplaza los componentes por los de su invención.</div>
+</div>
+
+<h3 id="11-estructura-del-informe-analitico">1.1 Estructura del informe analítico<a class="headerlink" href="#11-estructura-del-informe-analitico" title="Permanent link">&para;</a></h3>
+<ol>
+<li><strong>Problema técnico:</strong> la ficha de la S3, corregida.</li>
+<li><strong>Arquitectura:</strong> el diagrama en cuatro capas, con protocolos sobre las flechas.</li>
+<li><strong>Componentes:</strong> cada sensor con su rango, precisión e interfaz tomados de su hoja de datos.</li>
+<li><strong>Protocolo:</strong> tabla comparativa del equipo y justificación con las mediciones propias.</li>
+<li><strong>Datalogger y dataset:</strong> cómo se guardan los datos, cuántas horas se registraron y un gráfico de una variable, con su interpretación.</li>
+<li><strong>Reporte de búsqueda de antecedentes:</strong> bases consultadas, palabras clave, clasificación CIP (Clasificación Internacional de Patentes), fecha de búsqueda y tabla de quince documentos.</li>
+<li><strong>Idea elegida:</strong> descripción general, sin revelar lo que la hace nueva.</li>
+<li><strong>Referencias</strong> en APA 7.</li>
+</ol>
+<p><strong>Anexo confidencial</strong>, solo en el PDF al docente: matriz de novedad y acta de elección de la idea.</p>
 <h2 id="2-rubrica-de-evaluacion">2. Rúbrica de evaluación<a class="headerlink" href="#2-rubrica-de-evaluacion" title="Permanent link">&para;</a></h2>
 <!-- Los criterios se copian carácter por carácter del sílabo; toda desviación se justifica en prosa. -->
 <p><strong>Tabla 2. Rúbrica de evaluación</strong></p>
@@ -1331,42 +1419,42 @@
 <tbody>
 <tr>
 <td>1. Claridad y precisión: el informe describe con claridad los conceptos teóricos y estructurales de IoT y delimita el problema técnico abordado.</td>
-<td style="text-align: right;">{{PESO}}</td>
+<td style="text-align: right;">25</td>
 <td>CE0XX-N{{N}}</td>
-<td>{{A}}</td>
-<td>{{B}}</td>
-<td>{{C}}</td>
-<td>{{D}}</td>
+<td>Arquitectura y componentes explicados con precisión; problema técnico medible y delimitado.</td>
+<td>Explicación clara con omisiones menores.</td>
+<td>Conceptos confusos o problema técnico vago.</td>
+<td>No describe la arquitectura o no delimita el problema.</td>
 <td style="text-align: right;"></td>
 </tr>
 <tr>
 <td>2. Rigor técnico: uso correcto de la terminología, de las referencias bibliográficas y de los documentos de patente consultados.</td>
-<td style="text-align: right;">{{PESO}}</td>
+<td style="text-align: right;">25</td>
 <td>CE0XX-N{{N}}</td>
-<td>{{A}}</td>
-<td>{{B}}</td>
-<td>{{C}}</td>
-<td>{{D}}</td>
+<td>Datalogger funciona en vivo con los sensores definitivos; dataset de 12 horas o más; quince antecedentes verificables y bien clasificados.</td>
+<td>Datalogger funcional; dataset o antecedentes con datos incompletos.</td>
+<td>Datalogger parcial o menos de diez antecedentes.</td>
+<td>Sin datalogger funcional o antecedentes no verificables.</td>
 <td style="text-align: right;"></td>
 </tr>
 <tr>
 <td>3. Creatividad y presentación: calidad en la redacción, organización del contenido y uso de recursos visuales.</td>
-<td style="text-align: right;">{{PESO}}</td>
+<td style="text-align: right;">25</td>
 <td>CE0XX-N{{N}}</td>
-<td>{{A}}</td>
-<td>{{B}}</td>
-<td>{{C}}</td>
-<td>{{D}}</td>
+<td>Informe bien redactado y ordenado, con diagramas, gráficos y tablas que explican por sí solos.</td>
+<td>Informe ordenado con detalles menores.</td>
+<td>Informe desordenado o con pocos recursos visuales.</td>
+<td>Sin estructura o sin recursos visuales.</td>
 <td style="text-align: right;"></td>
 </tr>
 <tr>
 <td>4. Sustentación</td>
-<td style="text-align: right;">{{PESO}}</td>
+<td style="text-align: right;">25</td>
 <td>CG</td>
-<td>{{A}}</td>
-<td>{{B}}</td>
-<td>{{C}}</td>
-<td>{{D}}</td>
+<td>Cumple los seis subaspectos de la Tabla 3.</td>
+<td>Cumple cuatro o cinco.</td>
+<td>Cumple dos o tres.</td>
+<td>Cumple uno o ninguno.</td>
 <td style="text-align: right;"></td>
 </tr>
 </tbody>
@@ -1408,7 +1496,39 @@
 </tbody>
 </table>
 <h2 id="3-trazabilidad">3. Trazabilidad<a class="headerlink" href="#3-trazabilidad" title="Permanent link">&para;</a></h2>
-<p>{{TRAZABILIDAD_CON_SILABO_Y_MALLA}}</p>
+<p><strong>Tabla 4. Del sílabo a la evidencia</strong></p>
+<table>
+<thead>
+<tr>
+<th>Criterio del sílabo</th>
+<th>Evidencia en el producto</th>
+<th>Sesiones</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Claridad y precisión</td>
+<td>Problema técnico, arquitectura en capas y componentes con sus hojas de datos.</td>
+<td>S1, S2, S3</td>
+</tr>
+<tr>
+<td>Rigor técnico</td>
+<td>Datalogger en vivo, dataset propio, mediciones de protocolos y quince antecedentes.</td>
+<td>S2, S3, S4</td>
+</tr>
+<tr>
+<td>Creatividad y presentación</td>
+<td>Informe analítico, diagramas, gráfico del dataset y tablas.</td>
+<td>S3, S4</td>
+</tr>
+<tr>
+<td>Sustentación</td>
+<td>Demo en vivo (Tabla 4 de la S5) y preguntas individuales.</td>
+<td>S5</td>
+</tr>
+</tbody>
+</table>
+<p><em>Nota.</em> Criterios: sílabo, sección V (Unidad 1). Pesos (sílabo, sección VII): 15% en la evaluación del producto y 5% en la evaluación de sesiones.</p>
 
 
 

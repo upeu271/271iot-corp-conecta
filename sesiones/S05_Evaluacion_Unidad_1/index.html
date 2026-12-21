@@ -1347,15 +1347,42 @@
 <p>Esta sesión no enseña contenido nuevo: cierra la Unidad I de <strong>Electivo I: Conectividad de las Cosas</strong>. El sílabo (sesión 5) define dos actividades:</p>
 <ol>
 <li>Resolver la evaluación teórico-práctica de los temas de la Unidad I (sesiones S1-S4).</li>
-<li>Presentar y sustentar el producto de la unidad: datalogger funcional con los sensores de la invención, dataset propio persistido en base de datos y reporte de búsqueda de antecedentes con la idea elegida.</li>
+<li>Presentar y probar en vivo el producto de la unidad: datalogger funcional con los sensores de la invención, dataset propio persistido en base de datos y reporte de búsqueda de antecedentes con la idea elegida.</li>
 </ol>
+<p><strong>Figura 1. Roadmap del producto de la unidad</strong></p>
+<div class="cx-figura">
+<div class="cx-roadmap">
+<div class="cx-hito-r cx-hecho"><div class="cx-punto"><span>S1</span></div><div class="cx-txt"><b>Reto, equipo y titularidad</b>Equipo, repositorio, acuerdo de titularidad y cuaderno de laboratorio.</div></div>
+<div class="cx-hito-r cx-hecho"><div class="cx-punto"><span>S2</span></div><div class="cx-txt"><b>Sensores en la ESP32 y búsqueda de patentes</b>Primer sensor leído por la ESP32; tres ideas candidatas.</div></div>
+<div class="cx-hito-r cx-hecho"><div class="cx-punto"><span>S3</span></div><div class="cx-txt"><b>Cadena sensor, red y base de datos</b>El dato llega a una base de datos; ficha de problema técnico.</div></div>
+<div class="cx-hito-r cx-hecho"><div class="cx-punto"><span>S4</span></div><div class="cx-txt"><b>MQTT y HTTP y elección de la idea</b>Envío por protocolos IoT; defensa del espacio libre de novedad.</div></div>
+<div class="cx-hito-r cx-hoy"><div class="cx-punto"><span>S5</span></div><div class="cx-txt"><b>Datalogger y reporte de antecedentes</b>Producto de la Unidad 1: hoy se presenta y se prueba.</div></div>
+</div>
+</div>
+
 <h2 id="2-producto-evaluado">2. Producto evaluado<a class="headerlink" href="#2-producto-evaluado" title="Permanent link">&para;</a></h2>
 <p>Del sílabo, el producto de la Unidad I es:</p>
 <blockquote>
 <p>Preparan un informe analítico del proceso de desarrollo y del producto realizado, con sus respectivas referencias a las fuentes consultadas, incluido el reporte de búsqueda de antecedentes en bases de patentes y la idea de invención elegida.</p>
 </blockquote>
-<p>El producto completo vive en <a href="../../proyecto-sello/u1-producto/"><code>u1-producto.md</code></a>.</p>
+<p>La estructura del informe y la rúbrica están en <a href="../../proyecto-sello/u1-producto/"><code>u1-producto.md</code></a>. Este producto es, además, la <strong>evidencia de experimentación</strong> que exige el Programa Patenta para postular en la S8.</p>
 <h3 id="lo-que-acumulaste-sesion-por-sesion">Lo que acumulaste sesión por sesión<a class="headerlink" href="#lo-que-acumulaste-sesion-por-sesion" title="Permanent link">&para;</a></h3>
+<p><strong>Figura 2. Cómo se armó tu producto</strong></p>
+<div class="cx-figura cx-escalonado">
+<div class="cx-cadena">
+<div class="cx-eslabon cx-a" style="--i:0"><span class="cx-emoji">🤝</span><b>S1</b>Equipo, titularidad y cuaderno.</div>
+<div class="cx-flecha cx-a" style="--i:1">→</div>
+<div class="cx-eslabon cx-a" style="--i:1"><span class="cx-emoji">🌡️</span><b>S2</b>Sensores leídos y tres ideas.</div>
+<div class="cx-flecha cx-a" style="--i:2">→</div>
+<div class="cx-eslabon cx-a" style="--i:2"><span class="cx-emoji">🗄️</span><b>S3</b>Capas, base de datos y quince antecedentes.</div>
+<div class="cx-flecha cx-a" style="--i:3">→</div>
+<div class="cx-eslabon cx-a" style="--i:3"><span class="cx-emoji">📮</span><b>S4</b>MQTT, dataset e idea elegida.</div>
+<div class="cx-flecha cx-a" style="--i:4">→</div>
+<div class="cx-eslabon cx-a" style="--i:4"><span class="cx-emoji">🏁</span><b>Producto U1</b>Datalogger, dataset y reporte.</div>
+</div>
+<div class="cx-controles"><button class="cx-btn cx-sec" data-cx="repetir">↻ Repetir</button></div>
+</div>
+
 <p><strong>Tabla 1. De la sesión al producto evaluado</strong></p>
 <table>
 <thead>
@@ -1367,9 +1394,24 @@
 </thead>
 <tbody>
 <tr>
-<td>{{S}}</td>
-<td>{{AVANCE}}</td>
-<td>{{SECCION}}</td>
+<td>S1</td>
+<td>Equipo, repositorio con topics, acuerdo de titularidad y cuaderno de laboratorio fechado.</td>
+<td>Datos del equipo y anexos.</td>
+</tr>
+<tr>
+<td>S2</td>
+<td><code>conecta-nodo</code> v0.1, lectura de hojas de datos, tres ideas candidatas y brief técnico.</td>
+<td>Componentes del datalogger; inicio del reporte de antecedentes.</td>
+</tr>
+<tr>
+<td>S3</td>
+<td>Arquitectura en cuatro capas, <code>conecta-datalogger</code> v0.1, ficha de problema técnico y tabla de quince antecedentes.</td>
+<td>Problema técnico, arquitectura y estado de la técnica.</td>
+</tr>
+<tr>
+<td>S4</td>
+<td>MQTT con <code>suscriptor.py</code>, tabla comparativa de protocolos, datalogger definitivo, dataset de 12 horas y matriz de novedad.</td>
+<td>Protocolo elegido, dataset e idea elegida (matriz en anexo confidencial).</td>
 </tr>
 </tbody>
 </table>
@@ -1386,18 +1428,49 @@
 </thead>
 <tbody>
 <tr>
-<td>{{S}}</td>
-<td>{{TEMA}}</td>
-<td>{{QUE_EVALUA}}</td>
+<td>S1</td>
+<td>Definición, evolución, aplicaciones y tendencias del IoT.</td>
+<td>Distinguir un sistema IoT de uno que no lo es, con sus rasgos.</td>
+</tr>
+<tr>
+<td>S2</td>
+<td>Sensores, actuadores, microcontroladores, buses y software.</td>
+<td>Leer una hoja de datos, elegir el bus y diagnosticar errores de lectura.</td>
+</tr>
+<tr>
+<td>S3</td>
+<td>Arquitectura en capas: percepción, red, procesamiento y aplicación.</td>
+<td>Ubicar componentes en su capa y explicar la prueba de persistencia.</td>
+</tr>
+<tr>
+<td>S4</td>
+<td>MQTT, CoAP y HTTP; estándares; latencia, consumo y fiabilidad.</td>
+<td>Topics y comodines, QoS, LWT e interpretación de la medición propia.</td>
 </tr>
 </tbody>
 </table>
-<!-- Cada pregunta se ancla en un ejercicio real del "3. Aplica". -->
 <p>Preguntas de referencia:</p>
 <ol>
-<li>{{PREGUNTA}}</li>
-<li>{{PREGUNTA}}</li>
+<li>(S2, nodo v0.1) El Monitor serie muestra <code>nan</code> en el <code>DHT22</code>. Da dos causas y cómo descartas cada una.</li>
+<li>(S2, escáner I²C) El escáner muestra <code>0x3C</code> y <code>0x76</code>. ¿Qué dispositivo es cada uno y por qué pueden compartir los mismos dos cables?</li>
+<li>(S2, reto 1-Wire) El <code>DS18B20</code> marca <code>-127</code>. ¿Qué revisas primero?</li>
+<li>(S3, paso 3.4) El nodo muestra <code>HTTP -1</code>. Da tres causas posibles e indica en qué capa está cada una.</li>
+<li>(S3, paso 3.5) ¿Qué pasó con las lecturas mientras el servidor estuvo apagado y qué cambiarías en la arquitectura?</li>
+<li>(S4, paso 3.4) ¿Por qué <code>suscriptor.py</code> se suscribe a <code>conecta/+/lecturas</code> y no a <code>conecta/+</code>?</li>
+<li>(S4, paso 3.5) En tu medición, MQTT tardó menos que HTTP. ¿Qué sacrificó para lograrlo?</li>
+<li>(S4, paso 3.3) ¿Cómo se entera el sistema de que el nodo se desconectó? Indica el topic y el mensaje.</li>
 </ol>
+<p><strong>Repaso antes de la evaluación.</strong> Comprueba si estás listo:</p>
+<div class="cx-quiz">
+<div class="cx-preg" data-ops="Estaba malogrado|Su rango empieza en 0 °C|Faltaba la pull-up" data-resp="Su rango empieza en 0 °C"><div class="cx-enun">1. En el caso de la S2, el DHT11 marcó 0 °C toda la noche de helada. ¿Por qué?</div><div class="cx-fb">Su hoja de datos indica un rango de 0 a 50 °C: no puede medir bajo cero.</div></div>
+<div class="cx-preg" data-ops="I²C|SPI|UART|1-Wire" data-resp="I²C"><div class="cx-enun">2. ¿Qué bus permite conectar el BME280 y la OLED a los mismos dos cables?</div><div class="cx-fb">I²C: cada dispositivo tiene su dirección en SDA y SCL.</div></div>
+<div class="cx-preg" data-ops="Percepción|Red|Procesamiento|Aplicación" data-resp="Procesamiento"><div class="cx-enun">3. El nodo medía bien, pero se perdieron lecturas al apagar el servidor. ¿Qué capa falló?</div><div class="cx-fb">Recibir y guardar es procesamiento.</div></div>
+<div class="cx-preg" data-ops="Se guardó en la base|Salió del nodo al broker|El suscriptor lo confirmó" data-resp="Salió del nodo al broker"><div class="cx-enun">4. Con QoS 0, <code>mqtt.publish()</code> devolvió <code>true</code>. ¿Qué significa?</div><div class="cx-fb">Solo que salió del nodo: enviado no es lo mismo que guardado.</div></div>
+<div class="cx-preg" data-ops="Que nadie la venda|Que ningún documento reúna todas sus características|Que use un sensor moderno" data-resp="Que ningún documento reúna todas sus características"><div class="cx-enun">5. ¿Qué hace que una invención sea nueva?</div><div class="cx-fb">Eso es lo que muestra tu matriz de novedad.</div></div>
+<div class="cx-preg" data-ops="Sí|No" data-resp="No"><div class="cx-enun">6. Un sistema solo de software, sin sensores ni actuadores, ¿es Proyecto Sello?</div><div class="cx-fb">La guía del Proyecto Sello lo excluye: la invención debe tener una parte física.</div></div>
+<div class="cx-marcador"></div>
+</div>
+
 <h2 id="4-sustentacion">4. Sustentación<a class="headerlink" href="#4-sustentacion" title="Permanent link">&para;</a></h2>
 <p><strong>Tabla 3. Distribución de tiempo por integrante</strong></p>
 <table>
@@ -1426,7 +1499,41 @@
 </tr>
 </tbody>
 </table>
-<p><strong>Tabla 4. Entregables obligatorios</strong></p>
+<p>La demo técnica sigue las cuatro pruebas de la Tabla 4, en ese orden.</p>
+<p><strong>Tabla 4. Prueba en vivo del datalogger</strong></p>
+<table>
+<thead>
+<tr>
+<th>Prueba</th>
+<th>Qué hace el equipo</th>
+<th>Qué debe verse</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Lectura en vivo</td>
+<td>El docente cambia la condición que mide el sensor (calor de la mano, hielo, luz, humedad…).</td>
+<td>La nueva lectura aparece en la base de datos en menos de 20 s.</td>
+</tr>
+<tr>
+<td>2. Persistencia</td>
+<td>Reinicia el nodo y luego el suscriptor.</td>
+<td>Las lecturas anteriores siguen en la base; <code>SELECT COUNT(*) FROM lecturas</code> no disminuye.</td>
+</tr>
+<tr>
+<td>3. Caso de error</td>
+<td>Desconecta el nodo.</td>
+<td>El broker publica el estado <code>offline</code> (último deseo).</td>
+</tr>
+<tr>
+<td>4. Dataset</td>
+<td>Abre el CSV y un gráfico simple de una variable.</td>
+<td>Al menos 12 horas continuas del nodo propio.</td>
+</tr>
+</tbody>
+</table>
+<p><em>Nota.</em> Elaboración propia a partir de los pasos 3.4 y 3.5 de la S4.</p>
+<p><strong>Tabla 5. Entregables obligatorios</strong></p>
 <table>
 <thead>
 <tr>
@@ -1438,8 +1545,18 @@
 <tbody>
 <tr>
 <td>Producto de unidad</td>
-<td><code>u1-producto.md</code> adaptado al dominio del equipo</td>
-<td>Coherente con el sílabo y con lo ejecutable.</td>
+<td>Informe analítico con la estructura de <code>u1-producto.md</code></td>
+<td>Coherente con el sílabo y con lo que funciona en la demo.</td>
+</tr>
+<tr>
+<td>Datalogger y dataset</td>
+<td>Nodo con los sensores definitivos, base <code>.db</code> y CSV de 12 horas o más</td>
+<td>Funciona en vivo (Tabla 4).</td>
+</tr>
+<tr>
+<td>Reporte de búsqueda de antecedentes</td>
+<td>Estrategia de búsqueda, quince documentos y la idea elegida</td>
+<td>Números de publicación verificables.</td>
 </tr>
 <tr>
 <td>Repositorio y documentación</td>
@@ -1455,7 +1572,9 @@
 </table>
 <p>Criterios mínimos de aceptación:</p>
 <ul>
-<li>{{CRITERIO}}</li>
+<li>El datalogger funciona en vivo con el sensor definitivo de la invención.</li>
+<li>El dataset proviene del nodo propio y tiene al menos 12 horas continuas.</li>
+<li>La matriz de novedad se entrega solo al docente, nunca en el repositorio público.</li>
 <li>Cada integrante responde individualmente al menos una pregunta de la Tabla 2.</li>
 </ul>
 <h2 id="5-rubrica-de-evaluacion">5. Rúbrica de evaluación<a class="headerlink" href="#5-rubrica-de-evaluacion" title="Permanent link">&para;</a></h2>
