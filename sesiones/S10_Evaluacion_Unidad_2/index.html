@@ -1347,15 +1347,42 @@
 <p>Esta sesión no enseña contenido nuevo: cierra la Unidad II de <strong>Electivo I: Conectividad de las Cosas</strong>. El sílabo (sesión 10) define dos actividades:</p>
 <ol>
 <li>Resolver la evaluación teórico-práctica de los temas de la Unidad II (sesiones S6-S9).</li>
-<li>Presentar y sustentar el producto de la unidad: red de sensores y dispositivos con visualización web y postulación de la invención al Programa Patenta, con su constancia.</li>
+<li>Demostrar y sustentar el producto de la unidad: red de sensores y dispositivos con visualización web y postulación de la invención al Programa Patenta, con su constancia.</li>
 </ol>
+<p><strong>Figura 1. Roadmap del producto de la unidad</strong></p>
+<div class="cx-figura">
+<div class="cx-roadmap">
+<div class="cx-hito-r cx-hecho"><div class="cx-punto"><span>S6</span></div><div class="cx-txt"><b>Enlace inalámbrico y gateway</b>El nodo llega a la parcela; descripción de la invención.</div></div>
+<div class="cx-hito-r cx-hecho"><div class="cx-punto"><span>S7</span></div><div class="cx-txt"><b>Nube y dashboard web</b>Los datos se ven desde cualquier lugar; evidencia del prototipo.</div></div>
+<div class="cx-hito-r cx-hecho"><div class="cx-punto"><span>S8</span></div><div class="cx-txt"><b>Seguridad y postulación</b>Autenticación y cifrado; postulación al Programa Patenta.</div></div>
+<div class="cx-hito-r cx-hecho"><div class="cx-punto"><span>S9</span></div><div class="cx-txt"><b>Actuadores, OTA y monitoreo</b>Control remoto y actualización a distancia.</div></div>
+<div class="cx-hito-r cx-hoy"><div class="cx-punto"><span>S10</span></div><div class="cx-txt"><b>Red de sensores con web y constancia</b>Producto de la Unidad 2: hoy se demuestra.</div></div>
+</div>
+</div>
+
 <h2 id="2-producto-evaluado">2. Producto evaluado<a class="headerlink" href="#2-producto-evaluado" title="Permanent link">&para;</a></h2>
 <p>Del sílabo, el producto de la Unidad II es:</p>
 <blockquote>
 <p>Construyen un modelo de IoT usando los protocolos de comunicación más adecuados al caso, el cual es visualizado en una aplicación web, y formalizan la postulación de la invención al Programa Patenta.</p>
 </blockquote>
-<p>El producto completo vive en <a href="../../proyecto-sello/u2-producto/"><code>u2-producto.md</code></a>.</p>
+<p>La estructura de la documentación técnica y la rúbrica están en <a href="../../proyecto-sello/u2-producto/"><code>u2-producto.md</code></a>.</p>
 <h3 id="lo-que-acumulaste-sesion-por-sesion">Lo que acumulaste sesión por sesión<a class="headerlink" href="#lo-que-acumulaste-sesion-por-sesion" title="Permanent link">&para;</a></h3>
+<p><strong>Figura 2. Cómo se armó tu red</strong></p>
+<div class="cx-figura cx-escalonado">
+<div class="cx-cadena">
+<div class="cx-eslabon cx-a" style="--i:0"><span class="cx-emoji">📡</span><b>S6</b>ESP-NOW y gateway, medidos en campo.</div>
+<div class="cx-flecha cx-a" style="--i:1">→</div>
+<div class="cx-eslabon cx-a" style="--i:1"><span class="cx-emoji">☁️</span><b>S7</b>Nube, dashboard y alerta en el borde.</div>
+<div class="cx-flecha cx-a" style="--i:2">→</div>
+<div class="cx-eslabon cx-a" style="--i:2"><span class="cx-emoji">🔐</span><b>S8</b>TLS, credenciales y postulación.</div>
+<div class="cx-flecha cx-a" style="--i:3">→</div>
+<div class="cx-eslabon cx-a" style="--i:3"><span class="cx-emoji">🚿</span><b>S9</b>Actuador seguro, OTA y latido.</div>
+<div class="cx-flecha cx-a" style="--i:4">→</div>
+<div class="cx-eslabon cx-a" style="--i:4"><span class="cx-emoji">🏁</span><b>Producto U2</b>Red con web y constancia.</div>
+</div>
+<div class="cx-controles"><button class="cx-btn cx-sec" data-cx="repetir">↻ Repetir</button></div>
+</div>
+
 <p><strong>Tabla 1. De la sesión al producto evaluado</strong></p>
 <table>
 <thead>
@@ -1367,9 +1394,24 @@
 </thead>
 <tbody>
 <tr>
-<td>{{S}}</td>
-<td>{{AVANCE}}</td>
-<td>{{SECCION}}</td>
+<td>S6</td>
+<td><code>conecta-nodo</code> v0.4 con ESP-NOW, <code>conecta-gateway</code> v0.1, tabla de alcance y escenario de red; descripción de la invención.</td>
+<td>Arquitectura y escenario de red; protocolos.</td>
+</tr>
+<tr>
+<td>S7</td>
+<td>Gateway v0.2 con alerta en el borde, <code>conecta-web</code> en GitHub Pages, comparación de plataformas y evidencia del prototipo.</td>
+<td>Visualización web; anexo de postulación.</td>
+</tr>
+<tr>
+<td>S8</td>
+<td>Gateway v0.3 con TLS y credenciales, <code>secretos.h</code>, matriz de riesgos y postulación.</td>
+<td>Seguridad; constancia de postulación.</td>
+</tr>
+<tr>
+<td>S9</td>
+<td>Gateway v0.4 con actuador seguro, OTA y latido; dashboard con control y tabla de seguridad del actuador.</td>
+<td>Actuadores; puesta en marcha y monitoreo.</td>
 </tr>
 </tbody>
 </table>
@@ -1386,18 +1428,49 @@
 </thead>
 <tbody>
 <tr>
-<td>{{S}}</td>
-<td>{{TEMA}}</td>
-<td>{{QUE_EVALUA}}</td>
+<td>S6</td>
+<td>Wi-Fi, BLE, ESP-NOW, Zigbee, LoRaWAN y NB-IoT; alcance, consumo y robustez.</td>
+<td>Elegir la tecnología de un caso y leer el RSSI y las pérdidas.</td>
+</tr>
+<tr>
+<td>S7</td>
+<td>Plataformas en la nube; edge computing.</td>
+<td>Decidir qué va en el borde y qué en la nube; diagnosticar el dashboard.</td>
+</tr>
+<tr>
+<td>S8</td>
+<td>Amenazas, autenticación, cifrado, riesgos y OWASP IoT Top 10.</td>
+<td>Relacionar una vulnerabilidad con su riesgo de OWASP y su medida.</td>
+</tr>
+<tr>
+<td>S9</td>
+<td>Gestión remota, OTA, monitoreo, escalabilidad; relés, PWM y lazo de control.</td>
+<td>Explicar el estado real, el tiempo máximo y la histéresis.</td>
 </tr>
 </tbody>
 </table>
-<!-- Cada pregunta se ancla en un ejercicio real del "3. Aplica". -->
 <p>Preguntas de referencia:</p>
 <ol>
-<li>{{PREGUNTA}}</li>
-<li>{{PREGUNTA}}</li>
+<li>(S6, paso 3.3) El nodo dice <code>enviado</code>, pero el gateway no recibe nada. ¿Qué dos datos revisas primero y por qué?</li>
+<li>(S6, paso 3.5) ¿Por qué el nodo con ESP-NOW queda listo para enviar mucho antes que con Wi-Fi, y qué significa eso para la batería?</li>
+<li>(S7, paso 3.4) El dashboard se queda en <code>Conectando…</code>. ¿Qué revisas en la dirección del broker?</li>
+<li>(S7, paso 3.3) El gateway se conecta y desconecta una y otra vez del broker público. ¿Cuál es la causa?</li>
+<li>(S8, pasos 3.2 y 3.5) ¿Por qué el ataque funcionó en la S7 y falló en la S8? ¿Qué hacía la opción <code>-r</code>?</li>
+<li>(S8, paso 3.3) Una clave quedó en un commit antiguo de GitHub. ¿Basta con borrarla en un commit nuevo? ¿Qué haces?</li>
+<li>(S9, paso 3.5) La orden <code>OFF</code> iba con QoS 1 y aun así se perdió. ¿Por qué, y qué protegió al sistema?</li>
+<li>(S9, paso 3.2) El relé arranca encendido y se apaga con <code>ON</code>. ¿Qué cambias en el código?</li>
 </ol>
+<p><strong>Repaso antes de la evaluación.</strong> Comprueba si estás listo:</p>
+<div class="cx-quiz">
+<div class="cx-preg" data-ops="Wi-Fi|ESP-NOW|LoRaWAN" data-resp="LoRaWAN"><div class="cx-enun">1. Un nodo a 3 km del gateway, sin cobertura celular ni router cerca.</div><div class="cx-fb">Kilómetros y pocos bytes: LoRaWAN.</div></div>
+<div class="cx-preg" data-ops="Borde|Nube" data-resp="Borde"><div class="cx-enun">2. Encender la sirena cuando se corta internet en plena helada.</div><div class="cx-fb">Lo urgente que no puede esperar a internet va en el borde.</div></div>
+<div class="cx-preg" data-ops="1883|8883|5683" data-resp="8883"><div class="cx-enun">3. ¿Qué puerto usa MQTT con cifrado TLS?</div><div class="cx-fb">1883 es MQTT sin cifrar; 5683 es CoAP.</div></div>
+<div class="cx-preg" data-ops="I1|I7|I9" data-resp="I1"><div class="cx-enun">4. La clave del broker está escrita en el código de un repositorio público.</div><div class="cx-fb">I1: contraseñas débiles o escritas en el código.</div></div>
+<div class="cx-preg" data-ops="El último botón pulsado|El estado que informa el gateway" data-resp="El estado que informa el gateway"><div class="cx-enun">5. ¿Qué debe mostrar el dashboard como estado del riego?</div><div class="cx-fb">Una orden no está cumplida hasta que vuelve el estado real.</div></div>
+<div class="cx-preg" data-ops="Ahorrar memoria|Que el relé no se prenda y apague a cada rato|Cifrar las órdenes" data-resp="Que el relé no se prenda y apague a cada rato"><div class="cx-enun">6. ¿Para qué sirve la histéresis?</div><div class="cx-fb">Dos umbrales separados evitan el parpadeo del actuador.</div></div>
+<div class="cx-marcador"></div>
+</div>
+
 <h2 id="4-sustentacion">4. Sustentación<a class="headerlink" href="#4-sustentacion" title="Permanent link">&para;</a></h2>
 <p><strong>Tabla 3. Distribución de tiempo por integrante</strong></p>
 <table>
@@ -1426,7 +1499,46 @@
 </tr>
 </tbody>
 </table>
-<p><strong>Tabla 4. Entregables obligatorios</strong></p>
+<p>La demo técnica sigue las cinco pruebas de la Tabla 4, en ese orden.</p>
+<p><strong>Tabla 4. Prueba en vivo de la red</strong></p>
+<table>
+<thead>
+<tr>
+<th>Prueba</th>
+<th>Qué hace el equipo</th>
+<th>Qué debe verse</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Red en vivo</td>
+<td>Ubica el nodo a la distancia de su escenario de red y abre el dashboard en un celular con datos móviles.</td>
+<td>La lectura aparece en menos de 15 s.</td>
+</tr>
+<tr>
+<td>2. Borde sin internet</td>
+<td>Corta internet y lleva el sensor a la condición de alerta.</td>
+<td>La alerta local se activa; el dashboard se entera al volver internet.</td>
+</tr>
+<tr>
+<td>3. Seguridad</td>
+<td>Publica una alerta falsa sin credenciales.</td>
+<td>El broker la rechaza.</td>
+</tr>
+<tr>
+<td>4. Actuador</td>
+<td>Enciende el actuador desde la web y corta la red antes de apagarlo.</td>
+<td>Se apaga solo por tiempo máximo y el dashboard muestra el estado real.</td>
+</tr>
+<tr>
+<td>5. Monitoreo</td>
+<td>Desconecta el gateway.</td>
+<td>El dashboard pasa a <code>offline</code>; el latido muestra la versión instalada por OTA.</td>
+</tr>
+</tbody>
+</table>
+<p><em>Nota.</em> Elaboración propia a partir de los pasos de la S6 a la S9.</p>
+<p><strong>Tabla 5. Entregables obligatorios</strong></p>
 <table>
 <thead>
 <tr>
@@ -1438,12 +1550,22 @@
 <tbody>
 <tr>
 <td>Producto de unidad</td>
-<td><code>u2-producto.md</code> adaptado al dominio del equipo</td>
-<td>Coherente con el sílabo y con lo ejecutable.</td>
+<td>Documentación técnica con la estructura de <code>u2-producto.md</code></td>
+<td>Coherente con el sílabo y con lo que funciona en la demo.</td>
+</tr>
+<tr>
+<td>Red de sensores y dispositivos</td>
+<td>Nodo, gateway, broker privado, actuador y dashboard publicado</td>
+<td>Supera las cinco pruebas de la Tabla 4.</td>
+</tr>
+<tr>
+<td>Constancia de postulación</td>
+<td>Constancia o cargo del Programa Patenta</td>
+<td>Emitida según la convocatoria vigente.</td>
 </tr>
 <tr>
 <td>Repositorio y documentación</td>
-<td>Topics académicos y documentación publicada</td>
+<td>Topics académicos y documentación publicada, sin secretos</td>
 <td>Reproducible por otra persona.</td>
 </tr>
 <tr>
@@ -1455,7 +1577,10 @@
 </table>
 <p>Criterios mínimos de aceptación:</p>
 <ul>
-<li>{{CRITERIO}}</li>
+<li>La red usa los sensores y el actuador de la invención, no solo los de la clase.</li>
+<li>El dashboard es accesible desde una dirección pública y se protege con credenciales.</li>
+<li>Ningún archivo del repositorio, ni su historial, contiene claves.</li>
+<li>La constancia de postulación se adjunta. Si la postulación no fue aceptada o no hubo novedad suficiente, el equipo sigue la ruta de aporte de mejora del sílabo, con los mismos entregables.</li>
 <li>Cada integrante responde individualmente al menos una pregunta de la Tabla 2.</li>
 </ul>
 <h2 id="5-rubrica-de-evaluacion">5. Rúbrica de evaluación<a class="headerlink" href="#5-rubrica-de-evaluacion" title="Permanent link">&para;</a></h2>

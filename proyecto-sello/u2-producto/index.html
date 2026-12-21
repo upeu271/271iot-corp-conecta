@@ -463,6 +463,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="1. Componentes del producto">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#11-estructura-de-la-documentacion-tecnica" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.1 Estructura de la documentación técnica
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -1242,6 +1259,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="1. Componentes del producto">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#11-estructura-de-la-documentacion-tecnica" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.1 Estructura de la documentación técnica
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -1303,15 +1337,70 @@
 </thead>
 <tbody>
 <tr>
-<td>{{COMPONENTE}}</td>
-<td>{{ROL}}</td>
-<td>{{S}}</td>
+<td>Nodos sensores (<code>ESP32</code> y sensores de la invención)</td>
+<td>Miden y envían con la tecnología elegida para la distancia real.</td>
+<td>S6</td>
+</tr>
+<tr>
+<td>Gateway (<code>ESP32</code>)</td>
+<td>Recibe de los nodos, decide en el borde y publica en la nube.</td>
+<td>S6, S7</td>
+</tr>
+<tr>
+<td>Broker privado en la nube (TLS y credenciales por cliente)</td>
+<td>Reparte los mensajes solo a clientes autenticados.</td>
+<td>S7, S8</td>
+</tr>
+<tr>
+<td>Actuador de la invención</td>
+<td>Actúa con estado real, tiempo máximo y control automático.</td>
+<td>S9</td>
+</tr>
+<tr>
+<td>Dashboard web publicado</td>
+<td>Muestra datos, alertas, estado y latido; envía órdenes.</td>
+<td>S7, S9</td>
+</tr>
+<tr>
+<td>Historial (<code>suscriptor.py</code> y base de datos)</td>
+<td>Guarda los datos para la Unidad 3.</td>
+<td>S4, S7</td>
+</tr>
+<tr>
+<td>Constancia de postulación al Programa Patenta</td>
+<td>Formaliza la invención.</td>
+<td>S8</td>
 </tr>
 </tbody>
 </table>
 <p><strong>Figura 1. Producto de la unidad completo</strong></p>
-<pre class="mermaid"><code>flowchart TB
-    A["{{COMPONENTE}}"] --&gt; B["{{COMPONENTE}}"]</code></pre>
+<div class="cx-figura cx-escalonado">
+<div class="cx-pilas">
+<div class="cx-pila">
+<h4>Producto U2 de CONECTA, en capas</h4>
+<div class="cx-capa cx-k1 cx-a" style="--i:0"><b>Percepción y actuación</b>Nodos con <code>DHT22</code> y <code>DS18B20</code>; relé de la bomba de riego</div>
+<div class="cx-capa cx-k2 cx-a" style="--i:1"><b>Red</b>ESP-NOW en la parcela; Wi-Fi y MQTT con TLS hacia la nube</div>
+<div class="cx-capa cx-k3 cx-a" style="--i:2"><b>Procesamiento</b>Alerta e histéresis en el gateway (borde); broker privado; historial en <code>SQLite</code></div>
+<div class="cx-capa cx-k4 cx-a" style="--i:3"><b>Aplicación</b><code>conecta-web</code> con datos, alertas, control y latido</div>
+<div class="cx-capa cx-k5 cx-a" style="--i:4"><b>Gestión y seguridad</b>Credenciales por cliente, <code>secretos.h</code>, OTA y LWT</div>
+</div>
+</div>
+<div class="cx-controles"><button class="cx-btn cx-sec" data-cx="repetir">↻ Repetir</button></div>
+<div class="cx-nota"><i>Nota.</i> Ejemplo del proyecto de referencia. Cada equipo reemplaza los componentes por los de su invención.</div>
+</div>
+
+<h3 id="11-estructura-de-la-documentacion-tecnica">1.1 Estructura de la documentación técnica<a class="headerlink" href="#11-estructura-de-la-documentacion-tecnica" title="Permanent link">&para;</a></h3>
+<ol>
+<li><strong>Arquitectura y escenario de red:</strong> diagrama en capas y mapa con distancias reales (S6).</li>
+<li><strong>Componentes:</strong> esquema de conexiones de nodos, gateway y actuador.</li>
+<li><strong>Protocolos y tecnologías:</strong> justificación con las mediciones propias (S4 y S6).</li>
+<li><strong>Seguridad:</strong> matriz de riesgos y medidas aplicadas (S8).</li>
+<li><strong>Actuadores:</strong> lógica de control y tabla de seguridad del actuador (S9).</li>
+<li><strong>Puesta en marcha:</strong> pasos para que otra persona reproduzca el sistema, incluido <code>secretos.ejemplo.h</code>.</li>
+<li><strong>Registro de incidencias:</strong> cada error real de la S6 a la S9, con síntoma, causa y solución.</li>
+<li><strong>Postulación:</strong> ficha enviada y constancia del Programa Patenta.</li>
+</ol>
+<p><strong>Anexo confidencial</strong>, solo en el PDF al docente: descripción completa de la invención y matriz de novedad.</p>
 <h2 id="2-rubrica-de-evaluacion">2. Rúbrica de evaluación<a class="headerlink" href="#2-rubrica-de-evaluacion" title="Permanent link">&para;</a></h2>
 <!-- Los criterios se copian carácter por carácter del sílabo; toda desviación se justifica en prosa. -->
 <p><strong>Tabla 2. Rúbrica de evaluación</strong></p>
@@ -1331,52 +1420,52 @@
 <tbody>
 <tr>
 <td>1. Dominio técnico: correcta implementación y configuración de dispositivos y protocolos.</td>
-<td style="text-align: right;">{{PESO}}</td>
+<td style="text-align: right;">20</td>
 <td>CE0XX-N{{N}}</td>
-<td>{{A}}</td>
-<td>{{B}}</td>
-<td>{{C}}</td>
-<td>{{D}}</td>
+<td>Supera las cinco pruebas en vivo de la S10 con los componentes de la invención.</td>
+<td>Supera cuatro pruebas.</td>
+<td>Supera dos o tres pruebas.</td>
+<td>Supera una o ninguna.</td>
 <td style="text-align: right;"></td>
 </tr>
 <tr>
 <td>2. Documentación y soporte: elaboración de la documentación técnica y de la ficha de postulación que explican el funcionamiento y la integración de los componentes.</td>
-<td style="text-align: right;">{{PESO}}</td>
+<td style="text-align: right;">20</td>
 <td>CE0XX-N{{N}}</td>
-<td>{{A}}</td>
-<td>{{B}}</td>
-<td>{{C}}</td>
-<td>{{D}}</td>
+<td>Documentación con las ocho partes, reproducible por otra persona, y ficha de postulación enviada.</td>
+<td>Ocho partes con omisiones menores.</td>
+<td>Faltan partes o no es reproducible.</td>
+<td>Sin documentación o sin ficha.</td>
 <td style="text-align: right;"></td>
 </tr>
 <tr>
 <td>3. Resolución de problemas: capacidad para detectar y solucionar incidencias durante la puesta en marcha del sistema.</td>
-<td style="text-align: right;">{{PESO}}</td>
+<td style="text-align: right;">20</td>
 <td>CE0XX-N{{N}}</td>
-<td>{{A}}</td>
-<td>{{B}}</td>
-<td>{{C}}</td>
-<td>{{D}}</td>
+<td>Registro de incidencias con síntoma, causa y solución verificada; resuelve en vivo el caso de error.</td>
+<td>Registro completo; resuelve con ayuda.</td>
+<td>Registro incompleto.</td>
+<td>Sin registro de incidencias.</td>
 <td style="text-align: right;"></td>
 </tr>
 <tr>
 <td>4. Presentación de resultados: claridad en la exposición y defensa técnica del proyecto.</td>
-<td style="text-align: right;">{{PESO}}</td>
+<td style="text-align: right;">20</td>
 <td>CE0XX-N{{N}}</td>
-<td>{{A}}</td>
-<td>{{B}}</td>
-<td>{{C}}</td>
-<td>{{D}}</td>
+<td>Explica cada decisión con sus mediciones y responde con precisión.</td>
+<td>Explica con imprecisiones menores.</td>
+<td>Explica de forma general, sin datos.</td>
+<td>No logra explicar el producto.</td>
 <td style="text-align: right;"></td>
 </tr>
 <tr>
 <td>5. Sustentación</td>
-<td style="text-align: right;">{{PESO}}</td>
+<td style="text-align: right;">20</td>
 <td>CG</td>
-<td>{{A}}</td>
-<td>{{B}}</td>
-<td>{{C}}</td>
-<td>{{D}}</td>
+<td>Cumple los seis subaspectos de la Tabla 3.</td>
+<td>Cumple cuatro o cinco.</td>
+<td>Cumple dos o tres.</td>
+<td>Cumple uno o ninguno.</td>
 <td style="text-align: right;"></td>
 </tr>
 </tbody>
@@ -1418,7 +1507,44 @@
 </tbody>
 </table>
 <h2 id="3-trazabilidad">3. Trazabilidad<a class="headerlink" href="#3-trazabilidad" title="Permanent link">&para;</a></h2>
-<p>{{TRAZABILIDAD_CON_SILABO_Y_MALLA}}</p>
+<p><strong>Tabla 4. Del sílabo a la evidencia</strong></p>
+<table>
+<thead>
+<tr>
+<th>Criterio del sílabo</th>
+<th>Evidencia en el producto</th>
+<th>Sesiones</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Dominio técnico</td>
+<td>Red en vivo: ESP-NOW, MQTT con TLS, alerta en el borde, actuador seguro y OTA.</td>
+<td>S6, S7, S8, S9</td>
+</tr>
+<tr>
+<td>Documentación y soporte</td>
+<td>Documentación técnica en ocho partes y ficha de postulación.</td>
+<td>S6, S7, S8</td>
+</tr>
+<tr>
+<td>Resolución de problemas</td>
+<td>Registro de incidencias y caso de error resuelto en la demo.</td>
+<td>S6, S7, S8, S9</td>
+</tr>
+<tr>
+<td>Presentación de resultados</td>
+<td>Exposición con mediciones propias y defensa individual.</td>
+<td>S10</td>
+</tr>
+<tr>
+<td>Sustentación</td>
+<td>Subaspectos de la Tabla 3.</td>
+<td>S10</td>
+</tr>
+</tbody>
+</table>
+<p><em>Nota.</em> Criterios: sílabo, sección V (Unidad 2). Pesos (sílabo, sección VII): 30% en la evaluación del producto y 5% en la evaluación de sesiones.</p>
 
 
 

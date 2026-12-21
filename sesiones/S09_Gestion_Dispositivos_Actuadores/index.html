@@ -2054,7 +2054,7 @@ con numeración continua; contenido adaptado de terceros lleva "*Nota.* Adaptado
 <div class="cx-tarjeta"><div class="cx-giro"><div class="cx-cara cx-frente"><div class="cx-emoji">🎛️</div><b>Gestión remota</b><small>gira la tarjeta</small></div><div class="cx-cara cx-dorso"><span><b>Qué es:</b> enviar órdenes y cambiar la configuración a distancia.</span><span><b>En CONECTA:</b> topic <code>cmd/riego</code>.</span></div></div></div>
 <div class="cx-tarjeta"><div class="cx-giro"><div class="cx-cara cx-frente"><div class="cx-emoji">⬆️</div><b>OTA</b><small>Over The Air · gira la tarjeta</small></div><div class="cx-cara cx-dorso"><span><b>Qué es:</b> actualizar el firmware por la red, sin cable.</span><span><b>En CONECTA:</b> <code>ArduinoOTA</code> con contraseña.</span></div></div></div>
 <div class="cx-tarjeta"><div class="cx-giro"><div class="cx-cara cx-frente"><div class="cx-emoji">💓</div><b>Monitoreo</b><small>gira la tarjeta</small></div><div class="cx-cara cx-dorso"><span><b>Qué es:</b> saber si cada equipo está vivo y sano.</span><span><b>En CONECTA:</b> latido cada minuto y LWT <code>offline</code>.</span></div></div></div>
-<div class="cx-tarjeta"><div class="cx-giro"><div class="cx-cara cx-frente"><div class="cx-emoji">📈</div><b>Escalabilidad</b><small>gira la tarjeta</small></div><div class="cx-cara cx-dorso"><span><b>Qué es:</b> crecer de 1 a 100 equipos sin rehacer el sistema.</span><span><b>En CONECTA:</b> un topic por equipo (Tabla 2).</span></div></div></div>
+<div class="cx-tarjeta"><div class="cx-giro"><div class="cx-cara cx-frente"><div class="cx-emoji">📈</div><b>Escalabilidad</b><small>gira la tarjeta</small></div><div class="cx-cara cx-dorso"><span><b>Qué es:</b> crecer de 1 a 100 equipos sin rehacer el sistema.</span><span><b>En CONECTA:</b> un topic por dispositivo (Tabla 2).</span></div></div></div>
 </div>
 </div>
 
@@ -2085,33 +2085,33 @@ con numeración continua; contenido adaptado de terceros lleva "*Nota.* Adaptado
 </thead>
 <tbody>
 <tr>
-<td><code>&lt;equipo&gt;/lecturas</code></td>
+<td><code>&lt;dispositivo&gt;/lecturas</code></td>
 <td>Cada nodo (vía gateway)</td>
 <td>Datos de los sensores.</td>
 </tr>
 <tr>
-<td><code>&lt;equipo&gt;/estado</code></td>
-<td>Equipo o broker (LWT)</td>
+<td><code>&lt;dispositivo&gt;/estado</code></td>
+<td>Dispositivo o broker (LWT)</td>
 <td><code>online</code> u <code>offline</code>.</td>
 </tr>
 <tr>
-<td><code>&lt;equipo&gt;/latido</code></td>
-<td>Cada equipo, cada minuto</td>
+<td><code>&lt;dispositivo&gt;/latido</code></td>
+<td>Cada dispositivo, cada minuto</td>
 <td>Versión, señal, memoria y tiempo encendido.</td>
 </tr>
 <tr>
-<td><code>&lt;equipo&gt;/cmd/&lt;actuador&gt;</code></td>
+<td><code>&lt;dispositivo&gt;/cmd/&lt;actuador&gt;</code></td>
 <td>Dashboard (usuario <code>operador</code>)</td>
 <td>Órdenes: <code>ON</code>, <code>OFF</code>, <code>AUTO</code>.</td>
 </tr>
 <tr>
-<td><code>&lt;equipo&gt;/estado/&lt;actuador&gt;</code></td>
-<td>Equipo, retenido</td>
+<td><code>&lt;dispositivo&gt;/estado/&lt;actuador&gt;</code></td>
+<td>Dispositivo, retenido</td>
 <td>Estado real del actuador.</td>
 </tr>
 </tbody>
 </table>
-<p><em>Nota.</em> Elaboración propia. Todos los topics empiezan con el prefijo del equipo (<code>upeu271/equipo07/</code>). Agregar un equipo nuevo no cambia ningún programa: solo aparece un <code>&lt;equipo&gt;</code> más.</p>
+<p><em>Nota.</em> Elaboración propia. Todos los topics empiezan con el prefijo del equipo (<code>upeu271/equipo07/</code>). Agregar un dispositivo nuevo no cambia ningún programa: solo aparece un <code>&lt;dispositivo&gt;</code> más.</p>
 <h3 id="23-actuadores-y-control-reles-pwm-y-lazo-de-control">2.3 Actuadores y control: relés, PWM y lazo de control<a class="headerlink" href="#23-actuadores-y-control-reles-pwm-y-lazo-de-control" title="Permanent link">&para;</a></h3>
 <ul>
 <li><strong>Relé:</strong> interruptor electromecánico. Con 3,3 V de la <code>ESP32</code> enciende o apaga una carga de 12 V o 220 V, aislada del microcontrolador. Solo conoce dos estados.</li>
