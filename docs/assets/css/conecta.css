@@ -212,15 +212,32 @@
 @keyframes cx-desliza { to { transform: translateX(-40px); } }
 
 /* --------------------------------------------------------------------------
+   11. Barras comparativas que crecen (dentro de .cx-escalonado)
+   -------------------------------------------------------------------------- */
+.cx-barras { display: grid; gap: .55rem; margin: .3rem 0; }
+.cx-barras h4 { margin: 0 0 .2rem !important; font-size: .8rem !important; }
+.cx-barra { display: grid; grid-template-columns: 6.5rem 1fr; align-items: center; gap: .6rem; font-size: .72rem; }
+.cx-barra > b { text-align: right; }
+.cx-barra .cx-pista { display: flex; align-items: center; gap: .45rem; background: var(--cx-fondo); border-radius: 6px; height: 1.6rem; padding-right: .4rem; }
+.cx-barra .cx-pista i { display: block; height: 100%; width: var(--v, 50%); min-width: 6px; border-radius: 6px; background: var(--cx-azul); transform: scaleX(0); transform-origin: left center; }
+.cx-barra .cx-val { opacity: 0; font-weight: 700; white-space: nowrap; }
+.cx-barra.cx-r i { background: var(--cx-rojo); } .cx-barra.cx-v i { background: var(--cx-verde); } .cx-barra.cx-m i { background: var(--cx-ambar); }
+.cx-escalonado.cx-play .cx-barra i { animation: cx-crece 1s ease forwards; animation-delay: calc(var(--i, 0) * .45s); }
+.cx-escalonado.cx-play .cx-barra .cx-val { animation: cx-sube .4s ease forwards; animation-delay: calc(var(--i, 0) * .45s + .9s); }
+@keyframes cx-crece { to { transform: scaleX(1); } }
+
+/* --------------------------------------------------------------------------
    Accesibilidad: sin animaciones si el usuario lo pide
    -------------------------------------------------------------------------- */
 @media (prefers-reduced-motion: reduce) {
   .cx-figura *, .cx-th, .cx-tarjeta .cx-giro { animation: none !important; transition: none !important; }
   .cx-th, .cx-escalonado .cx-a { opacity: 1; transform: none; }
+  .cx-barra .cx-pista i { transform: none; } .cx-barra .cx-val { opacity: 1; }
   .cx-venn .cx-c1, .cx-venn .cx-c2, .cx-venn .cx-c3 { opacity: .75; } .cx-venn .cx-centro, .cx-venn .cx-lbl, .cx-helada .cx-marca { opacity: 1; transform: none; }
 }
 @media print {
   .cx-controles { display: none; }
   .cx-escalonado .cx-a { opacity: 1; transform: none; }
+  .cx-barra .cx-pista i { transform: none; } .cx-barra .cx-val { opacity: 1; }
   .cx-th { opacity: 1; transform: none; } .cx-th .cx-det { max-height: none; margin-top: .35rem; }
 }
