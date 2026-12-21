@@ -12,9 +12,7 @@ Tiempo: 20 min.
 
 ### 1.1 Presentación de la sesión
 
-Imagina a una familia productora de papa en una comunidad del altiplano. Una noche despejada de junio la temperatura cae por debajo de cero grados y, al amanecer, las hojas del cultivo están quemadas. La familia sabía que "podía helar", pero nadie le avisó *cuándo* ni *cuánto*, y no tuvo tiempo de proteger la chacra. El problema no es la falta de conocimiento sobre las heladas, sino la falta de **datos medidos en el propio campo, en el momento justo, que lleguen a quien debe actuar**.
-
-Este semestre vas a resolver un problema de ese tipo: conectar el mundo físico (lo que pasa en una chacra, una casa, un aula o una fábrica) con sistemas que miden, transmiten, analizan y actúan. Y no solo vas a construir un prototipo: vas a convertirlo en una **invención propia** que tu equipo postulará al Programa Patenta.
+Muchos problemas de tu entorno no se resuelven por falta de conocimiento, sino por falta de **datos medidos en el lugar, en el momento justo, que lleguen a quien debe actuar**. Este semestre construirás un sistema que mide, transmite, analiza y actúa, y lo convertirás en una **invención propia** que tu equipo postulará al Programa Patenta.
 
 ### 1.2 Índice
 
@@ -51,13 +49,7 @@ Al terminar la sesión, tu equipo tendrá:
 
 #### 1.6.1 Caso: la helada que nadie midió
 
-En las zonas altoandinas del Perú, las heladas son un fenómeno recurrente entre mayo y agosto. El Servicio Nacional de Meteorología e Hidrología del Perú (SENAMHI) emite avisos meteorológicos regionales que anuncian descensos de temperatura; sin embargo, esos avisos cubren áreas amplias, mientras que la temperatura que realmente afecta al cultivo puede variar de una parcela a otra según la altitud, la pendiente o la cercanía a un río o a un lago.
-
-Un productor que recibe un aviso general no sabe si su parcela, en particular, llegará a temperaturas dañinas esa noche. Si tuviera un pequeño dispositivo en su chacra que midiera temperatura y humedad cada pocos minutos, enviara esos datos a internet y le avisara al celular cuando la tendencia anuncia una helada, podría activar una medida de protección a tiempo (riego, cobertura o calefacción).
-
-Ese dispositivo, la red que lo conecta, el servidor que guarda los datos, el modelo que predice y el aviso que llega al productor forman, juntos, **un sistema IoT**. En este curso lo llamamos `CONECTA` y lo construiremos sesión a sesión como ejemplo; tú harás lo mismo con tu propia invención.
-
-Observa en la Figura 1 qué pasa durante una noche de helada cuando la chacra **sí** tiene un sensor conectado.
+En el altiplano, las heladas dañan la papa entre mayo y agosto. El Servicio Nacional de Meteorología e Hidrología del Perú (SENAMHI) emite avisos regionales, pero la temperatura cambia de una parcela a otra: el productor no sabe si **su** chacra helará esa noche. Un sensor en la chacra, conectado a internet, que avise al celular cuando la temperatura se acerca a 0 °C, le daría tiempo para protegerla. Ese sistema se llama `CONECTA` y será el ejemplo del curso (Figura 1).
 
 **Figura 1. Una noche de helada medida por CONECTA**
 
@@ -83,7 +75,7 @@ Observa en la Figura 1 qué pasa durante una noche de helada cuando la chacra **
 <div class="cx-nota"><i>Nota.</i> Datos ilustrativos, elaborados para explicar el caso; no corresponden a una medición real.</div>
 </div>
 
-Sin el sensor, la familia solo habría visto la helada al amanecer. Con el sensor, tuvo más de dos horas para actuar. **Esa diferencia es el valor del IoT.**
+Sin el sensor, el productor ve la helada al amanecer; con él, tiene más de dos horas para actuar. **Esa diferencia es el valor del IoT.**
 
 **Preguntas de análisis**
 
@@ -142,13 +134,11 @@ Tiempo: 25 min.
 <div class="cx-controles"><button class="cx-btn" data-cx="auto">▶ Reproducir recorrido</button><button class="cx-btn cx-sec" data-cx="siguiente">Siguiente paso →</button></div>
 </div>
 
-Lectura del diagrama: el sistema empieza y termina en el mundo físico. Los **sensores** convierten un fenómeno (la temperatura) en una señal; el **microcontrolador** la lee y la empaqueta; la **red** la lleva hasta internet; la **nube** la guarda y la procesa; la **aplicación** la muestra a las personas y el **análisis** decide si hay riesgo; finalmente, el **actuador** devuelve una acción al mundo físico. Hoy no programaremos nada de esto: aprenderás a reconocer cada pieza, porque durante el semestre construirás una por una.
+Lectura del diagrama: el ciclo empieza y termina en el mundo físico. Hoy solo reconocerás cada pieza; durante el semestre construirás una por una.
 
 ### 2.2 Definición y evolución histórica del Internet de las Cosas
 
-**Definición.** La Unión Internacional de Telecomunicaciones (UIT) define el IoT como una infraestructura global para la sociedad de la información que permite ofrecer servicios avanzados interconectando cosas, físicas y virtuales, mediante tecnologías de la información y la comunicación interoperables (ITU-T, 2012). En palabras simples: **objetos físicos que miden o actúan, conectados a una red, cuyos datos se usan para tomar decisiones sin que una persona tenga que intervenir en cada paso**.
-
-Para que algo sea "IoT" deben estar presentes tres ingredientes a la vez (Figura 4).
+**Definición.** Para la Unión Internacional de Telecomunicaciones (UIT), el IoT es una infraestructura global que ofrece servicios avanzados interconectando cosas, físicas y virtuales, mediante tecnologías de la información y la comunicación interoperables (ITU-T, 2012). En palabras simples: **objetos que miden o actúan, conectados a una red, cuyos datos se usan para decidir**. Los tres ingredientes deben estar presentes a la vez (Figura 4 y Tabla 2).
 
 **Figura 4. Los tres ingredientes del IoT**
 
@@ -176,8 +166,6 @@ Para que algo sea "IoT" deben estar presentes tres ingredientes a la vez (Figura
 
 *Nota.* Elaboración propia a partir de ITU-T (2012).
 
-Un *smartphone* que solo navega por internet no es, por sí mismo, un sistema IoT; un termómetro digital que no se conecta a nada tampoco. El IoT aparece cuando **lo físico, la red y el dato** se juntan.
-
 !!! tip "Idea clave"
     Si le falta uno de los tres ingredientes, no es IoT: es un aparato electrónico, una computadora conectada o una base de datos, pero no un sistema IoT.
 
@@ -192,7 +180,7 @@ Un *smartphone* que solo navega por internet no es, por sí mismo, un sistema Io
 <div class="cx-marcador"></div>
 </div>
 
-**Evolución histórica.** El IoT no nació de un día para otro; es la suma de varias tecnologías que maduraron en distintos momentos. Recorre la línea de tiempo de la Figura 5 y haz clic en cada hito para saber por qué importa.
+**Evolución histórica.** El IoT es la suma de tecnologías que maduraron en distintos momentos. Haz clic en cada hito de la Figura 5 para saber por qué importa.
 
 **Figura 5. Hitos en la evolución del IoT**
 
@@ -207,13 +195,11 @@ Un *smartphone* que solo navega por internet no es, por sí mismo, un sistema Io
 </div>
 <div class="cx-nota"><i>Nota.</i> Adaptado de Ashton (2009), Evans (2011) e ITU-T (2012).</div>
 
-**Ejemplo del proyecto.** `CONECTA` es posible gracias a esa evolución: hace veinte años, una estación de monitoreo en campo necesitaba equipos caros y un técnico que descargara los datos a mano. Hoy una ESP32 de bajo costo, un par de sensores y una conexión inalámbrica bastan para tener datos en tiempo real en el celular.
+**Ejemplo del proyecto.** Hace veinte años, una estación de campo como `CONECTA` necesitaba equipos caros y un técnico que descargara los datos a mano; hoy basta una ESP32 de bajo costo y un par de sensores.
 
 ### 2.3 Aplicaciones y tendencias actuales del Internet de las Cosas
 
-**Aplicaciones.** El IoT está presente en casi todos los sectores. Lo que cambia de uno a otro es *qué* se mide y *qué decisión* se toma con el dato.
-
-Pasa el cursor (o toca, en el celular) cada tarjeta de la Figura 6 para darle la vuelta.
+**Aplicaciones.** De un sector a otro solo cambia *qué* se mide y *qué* se decide. Gira cada tarjeta de la Figura 6 (pasa el cursor o tócala).
 
 **Figura 6. Aplicaciones del IoT por sector**
 
@@ -227,18 +213,18 @@ Pasa el cursor (o toca, en el celular) cada tarjeta de la Figura 6 para darle la
 </div>
 <div class="cx-nota"><i>Nota.</i> Elaboración propia.</div>
 
-En la Universidad Peruana Unión ya se han desarrollado tesis con este enfoque, por ejemplo, sistemas domóticos para la vigilancia remota de viviendas (Mamani, 2019) y sistemas de control de accesos mediante IoT (Ccamerccoa, 2019).
+En la UPeU ya hay tesis con este enfoque: domótica para vigilancia de viviendas (Mamani, 2019) y control de accesos con IoT (Ccamerccoa, 2019).
 
-**Tendencias actuales.** Las siguientes tendencias marcarán los temas del curso:
+**Tendencias actuales.** Cada una corresponde a un tema del curso:
 
-- **Inteligencia en el borde (*edge computing*) y TinyML:** el microcontrolador ya no solo mide; también analiza y decide sin esperar a la nube (lo verás en S7 y S12).
-- **Redes de bajo consumo y largo alcance (LPWAN):** tecnologías como LoRaWAN y NB-IoT permiten nodos que funcionan meses con una batería y a kilómetros de distancia (S6).
-- **IoT con inteligencia artificial:** modelos de aprendizaje automático que predicen eventos a partir de los datos de los sensores (S11 a S13).
-- **Seguridad desde el diseño:** cada dispositivo conectado es una posible puerta de entrada para un atacante; la autenticación y el cifrado dejan de ser opcionales (S8).
-- **Interoperabilidad y estándares:** iniciativas como el estándar Matter para el hogar buscan que dispositivos de distintas marcas hablen el mismo "idioma" (S4).
-- **Regulación y ética:** las leyes de protección de datos personales y de inteligencia artificial alcanzan a los sistemas IoT (S14).
+- **Inteligencia en el borde y TinyML:** el microcontrolador analiza y decide sin esperar a la nube (S7, S12).
+- **Redes de bajo consumo y largo alcance (LPWAN):** LoRaWAN y NB-IoT, nodos que duran meses con batería (S6).
+- **IoT con inteligencia artificial:** modelos que predicen eventos con los datos de sensores (S11 a S13).
+- **Seguridad desde el diseño:** autenticación y cifrado obligatorios en cada dispositivo (S8).
+- **Interoperabilidad:** estándares como Matter para que marcas distintas hablen el mismo idioma (S4).
+- **Regulación y ética:** protección de datos personales e inteligencia artificial (S14).
 
-**Ejemplo del proyecto.** `CONECTA` combina varias tendencias: un nodo de bajo consumo en el campo, comunicación inalámbrica, nube, un modelo de inteligencia artificial que predice la helada y una alerta que llega al productor. Tu invención no tiene que ser sobre heladas, pero sí debe tener esa misma estructura: **medir, conectar, analizar y actuar**.
+**Ejemplo del proyecto.** Tu invención no tiene que ser sobre heladas, pero sí debe tener la estructura de `CONECTA`: **medir, conectar, analizar y actuar**.
 
 ## 3. Aplica: actividad práctica guiada
 
@@ -246,9 +232,9 @@ Tiempo: 2h.
 
 **Actividad:** Organizar al equipo para el reto del semestre y analizar el sistema de referencia `CONECTA` (Producto de la sesión en 1.4).
 
-**Propósito de la actividad:** que tu equipo arranque el semestre con las condiciones legales, técnicas y de organización que exige una invención postulable: quién es titular, qué se mantiene en reserva, dónde se registra cada avance y qué problema se quiere resolver.
+**Propósito de la actividad:** definir desde el inicio quién es titular, qué se mantiene en reserva, dónde se registra cada avance y qué problema se quiere resolver.
 
-**Orientaciones metodológicas:** se trabaja en equipos de dos o tres integrantes. El docente presenta el reto y cada paso; los equipos avanzan en paralelo y muestran su producto al final de cada paso antes de continuar.
+**Orientaciones metodológicas:** equipos de dos o tres; cada equipo muestra el producto de un paso antes de pasar al siguiente.
 
 **Actividades para realizar:**
 
@@ -260,17 +246,13 @@ Tiempo: 2h.
 
 ### 3.1 Verificar el punto de partida
 
-Antes de empezar, cada integrante comprueba que tiene:
+Cada integrante tiene: cuenta de GitHub con nombre o foto visible, acceso al sitio del curso y un cuaderno físico exclusivo para el curso.
 
-- Una cuenta de GitHub activa con foto de perfil o nombre real visible.
-- Acceso al sitio del curso y al sílabo.
-- Un cuaderno físico exclusivo para el curso (será el cuaderno de laboratorio).
-
-**Producto del paso:** lista de verificación completa de cada integrante, anotada en la primera página del cuaderno.
+**Producto del paso:** los tres requisitos cumplidos por todos los integrantes.
 
 ### 3.2 Conformar el equipo y asignar roles
 
-Formen equipos de dos o tres integrantes. Cada integrante asume un rol principal, sin dejar de participar en todo el proyecto:
+Cada integrante asume un rol principal, sin dejar de participar en todo el proyecto:
 
 **Tabla 3. Roles del equipo**
 
@@ -293,15 +275,15 @@ En equipos de dos, un integrante asume dos roles.
 
 **Producto del paso:** repositorio creado, con un *commit* de cada integrante.
 
-**Error frecuente:** el *commit* aparece con un usuario desconocido o sin foto. La causa es que `git config user.email` no coincide con el correo de tu cuenta de GitHub; corrígelo antes de seguir, porque los *commits* son parte de la evidencia de tu aporte individual.
+**Error frecuente:** el *commit* aparece con un usuario desconocido. Causa: `git config user.email` no coincide con el correo de tu cuenta de GitHub. Corrígelo: los *commits* prueban tu aporte individual.
 
 ### 3.4 Firmar el acuerdo de titularidad y confidencialidad y abrir el cuaderno de laboratorio
 
 Una invención solo puede patentarse si **no se ha divulgado antes** de presentar la solicitud. Por eso, desde hoy:
 
-- **Acuerdo de titularidad:** documento breve que indica quiénes son los inventores, en qué proporción participan y cómo se tomarán las decisiones sobre la invención. Lo firman todos los integrantes.
-- **Compromiso de confidencialidad:** los detalles técnicos de la invención (en especial, lo que la hace novedosa) no se publican en redes sociales, ferias ni repositorios públicos hasta que el equipo y el docente lo indiquen. El repositorio público muestra el avance del curso, no el secreto de la invención.
-- **Cuaderno de laboratorio:** cada página lleva fecha, firma de quien escribe y descripción de lo que se hizo, se probó o se decidió. No se arrancan hojas ni se borra; lo que está mal se tacha con una línea y se explica. Es la prueba de **cuándo** y **quién** tuvo cada idea.
+- **Acuerdo de titularidad:** quiénes son los inventores, en qué proporción participan y cómo deciden. Lo firman todos.
+- **Compromiso de confidencialidad:** lo que hace novedosa a la invención no se publica (redes, ferias ni repositorio público) hasta que el docente lo indique.
+- **Cuaderno de laboratorio:** cada página con fecha, firma y lo que se hizo o decidió; no se arrancan hojas ni se borra, se tacha y se explica. Prueba **cuándo** y **quién** tuvo cada idea.
 
 **Producto del paso:** acuerdo firmado por todos y primera entrada fechada del cuaderno ("S1: conformación del equipo y reglas del proyecto").
 
@@ -309,9 +291,8 @@ Una invención solo puede patentarse si **no se ha divulgado antes** de presenta
 
 ### 3.5 Elaborar el mapa IoT de `CONECTA` y listar problemas candidatos
 
-1. En una hoja, dibuja el sistema `CONECTA` siguiendo la Figura 3 y escribe en cada bloque qué hace y qué tecnología usaría.
-2. Clasifica cada elemento según el rasgo IoT que cumple (Tabla 2): percepción o acción, conectividad o uso inteligente del dato.
-3. En equipo, propongan **cinco problemas de su entorno** (hogar, campo, universidad, salud, ciudad) que podrían resolverse con el mismo esquema: medir, conectar, analizar y actuar. Para cada uno, indiquen qué se mediría y qué decisión se tomaría.
+1. Dibuja `CONECTA` (Figura 3) sin mirar la guía y escribe en cada bloque qué hace y a qué ingrediente de la Tabla 2 corresponde.
+2. Propongan **cinco problemas de su entorno** que se resuelvan midiendo, conectando, analizando y actuando. Para cada uno: qué se mide y qué se decide.
 
 **Producto del paso:** mapa IoT de `CONECTA` y tabla de cinco problemas candidatos.
 
@@ -323,16 +304,14 @@ Tiempo: 3h fuera del aula.
 
 ### 4.1 Actividad
 
-Investiga cómo se está aplicando el IoT en el mundo real y relaciona esos casos con los problemas candidatos de tu equipo.
-
-1. Busca **tres noticias o artículos actuales** (de 2024 en adelante) sobre implementaciones de IoT en sectores distintos. Para cada uno, completa: sector, problema que resuelve, qué mide, cómo se conecta, qué decisión se toma y fuente (en formato APA 7).
-2. Elabora el mapa IoT de **uno** de tus tres casos, con la misma estructura de la Figura 3.
-3. Revisa los cinco problemas candidatos de tu equipo y elige los **tres** con más potencial. Justifica tu elección en dos o tres líneas por problema.
-4. Sube al repositorio el acuerdo firmado (escaneado) en una carpeta privada o entrégalo al docente, según se indique, y registra en el cuaderno de laboratorio la entrada de esta actividad.
+1. Busca **tres casos reales de IoT** (2024 en adelante) de sectores distintos. Para cada uno: problema, qué mide, cómo se conecta, qué decide y fuente en APA 7.
+2. Dibuja el mapa IoT de **uno** de ellos, como la Figura 3.
+3. De los cinco problemas candidatos de tu equipo, elige **tres** y justifica cada uno en dos o tres líneas.
+4. Entrega el acuerdo firmado al docente y registra esta actividad en el cuaderno de laboratorio.
 
 ### 4.2 Propósito
 
-Que reconozcas los elementos de un sistema IoT en casos reales y empieces a delimitar el problema técnico que tu invención resolverá, con evidencia de que la idea nace de tu equipo.
+Reconocer los elementos de un sistema IoT en casos reales y empezar a delimitar el problema técnico de tu invención.
 
 Esta actividad autónoma se desarrolla sobre el proyecto de fin de curso del equipo. El producto de la unidad se construye por acumulación de los avances de cada sesión; por eso, la evidencia de esta sesión debe incorporarse a la documentación del proyecto.
 
@@ -384,8 +363,8 @@ el más difícil de construir en tu propio prototipo y por qué?
 
 ### 4.5 Preguntas de defensa
 
-1. ¿Por qué un termómetro digital que no se conecta a nada no es un sistema IoT? ¿Qué le faltaría para serlo?
-2. En uno de tus casos investigados, señala qué elemento mide, cuál transmite, cuál decide y cuál actúa.
+1. Elige uno de tus casos: ¿qué ingrediente de la Tabla 2 sería más fácil de quitar sin que el sistema deje de servir? ¿Seguiría siendo IoT?
+2. En ese mismo caso, señala qué elemento mide, cuál transmite, cuál decide y cuál actúa.
 3. ¿Por qué tu equipo no debe publicar todavía los detalles de su idea en el repositorio público?
 
 ### 4.6 Rúbrica de evaluación
@@ -415,13 +394,13 @@ Calcula la nota: suma de (Peso/100 × Puntos). Indica 2 fortalezas y 2 recomenda
 
 Tiempo: 5 min.
 
-**Resumen breve:** el IoT une tres cosas: objetos que miden o actúan, una red que los conecta y un uso inteligente del dato. Es el resultado de décadas de evolución (internet, RFID, IPv6, microcontroladores baratos) y hoy se aplica en agricultura, salud, hogar, industria y ciudades. Tu equipo ya tiene repositorio, roles, acuerdo de titularidad y cuaderno de laboratorio para empezar su invención.
+**Resumen breve:** IoT = mide o actúa + se conecta + usa el dato. Tu equipo ya tiene repositorio, roles, acuerdo de titularidad y cuaderno de laboratorio.
 
-**Dinámica participativa:** "Medir, conectar, decidir": cada equipo dice en voz alta uno de sus problemas candidatos en una sola frase con esa estructura (por ejemplo: "medir la humedad del suelo, enviarla por Wi-Fi y decidir cuándo regar").
+**Dinámica participativa:** cada equipo dice uno de sus problemas en una frase: "medir ___, enviarlo por ___ y decidir ___".
 
 **Metacognición:** ¿Qué parte del sistema IoT entiendes mejor hoy y cuál todavía te resulta abstracta?
 
-**Proyección:** en la S2 abrirás la "caja" del nodo: conocerás los sensores, actuadores y microcontroladores, conectarás tu primer sensor a la ESP32 y aprenderás a buscar antecedentes en bases de patentes para saber si tu idea ya existe.
+**Proyección:** en la S2 conectarás tu primer sensor a la ESP32 y buscarás en bases de patentes si tu idea ya existe.
 
 ## Bibliografía
 
