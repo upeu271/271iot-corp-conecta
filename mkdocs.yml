@@ -60,3 +60,9 @@ markdown_extensions:
 
 plugins:
   - search
+
+extra_css:
+  - assets/css/conecta.css
+
+extra_javascript:
+  - assets/js/conecta.js

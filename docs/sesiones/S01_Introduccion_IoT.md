@@ -57,6 +57,34 @@ Un productor que recibe un aviso general no sabe si su parcela, en particular, l
 
 Ese dispositivo, la red que lo conecta, el servidor que guarda los datos, el modelo que predice y el aviso que llega al productor forman, juntos, **un sistema IoT**. En este curso lo llamamos `CONECTA` y lo construiremos sesión a sesión como ejemplo; tú harás lo mismo con tu propia invención.
 
+Observa en la Figura 1 qué pasa durante una noche de helada cuando la chacra **sí** tiene un sensor conectado.
+
+**Figura 1. Una noche de helada medida por CONECTA**
+
+<div class="cx-figura cx-helada" data-duracion="8" data-horas="18:00,19:00,20:00,21:00,22:00,23:00,00:00,01:00,02:00,03:00,04:00,05:00,06:00">
+<svg viewBox="0 0 620 270" role="img" aria-label="Curva de temperatura de 18:00 a 06:00 que baja de 10 °C a menos 3,6 °C; CONECTA avisa a las 22:48 y la helada empieza a la 01:12">
+<rect class="cx-zona-helada" x="50" y="164" width="540" height="72"/>
+<line class="cx-rejilla" x1="50" y1="44" x2="590" y2="44"/><line class="cx-rejilla" x1="50" y1="104" x2="590" y2="104"/><line class="cx-rejilla" x1="50" y1="224" x2="590" y2="224"/>
+<line class="cx-umbral" x1="50" y1="140" x2="590" y2="140"/>
+<line class="cx-cero" x1="50" y1="164" x2="590" y2="164"/>
+<line class="cx-eje" x1="50" y1="20" x2="50" y2="236"/><line class="cx-eje" x1="50" y1="236" x2="590" y2="236"/>
+<text class="cx-etq" x="44" y="48" text-anchor="end">10 °C</text><text class="cx-etq" x="44" y="108" text-anchor="end">5 °C</text><text class="cx-etq" x="44" y="144" text-anchor="end">2 °C</text><text class="cx-etq" x="44" y="168" text-anchor="end">0 °C</text><text class="cx-etq" x="44" y="228" text-anchor="end">−5 °C</text>
+<text class="cx-etq" x="50" y="254" text-anchor="middle">18:00</text><text class="cx-etq" x="140" y="254" text-anchor="middle">20:00</text><text class="cx-etq" x="230" y="254" text-anchor="middle">22:00</text><text class="cx-etq" x="320" y="254" text-anchor="middle">00:00</text><text class="cx-etq" x="410" y="254" text-anchor="middle">02:00</text><text class="cx-etq" x="500" y="254" text-anchor="middle">04:00</text><text class="cx-etq" x="590" y="254" text-anchor="middle">06:00</text>
+<text class="cx-etq" x="585" y="157" text-anchor="end">umbral de aviso: 2 °C</text>
+<text class="cx-etq" x="585" y="230" text-anchor="end">❄ zona de helada</text>
+<path class="cx-curva" d="M50,44 L95,74 L140,98 L185,116 L230,130.4 L275,142.4 L320,152 L365,161.6 L410,173.6 L455,186.8 L500,200 L545,207.2 L590,202.4"/>
+<g class="cx-marca" data-t="0.4"><circle cx="266" cy="140" r="7" fill="#f9a825"/><text x="276" y="100" font-size="13" font-weight="700">📲 22:48 · CONECTA avisa: riesgo de helada</text></g>
+<g class="cx-marca" data-t="0.6"><circle cx="374" cy="164" r="7" fill="#1565c0"/><text x="388" y="128" font-size="13" font-weight="700">❄ 01:12 · la temperatura llega a 0 °C</text></g>
+<g class="cx-marca" data-t="0.64"><line x1="266" y1="70" x2="374" y2="70" stroke="#2e7d32" stroke-width="3"/><line x1="266" y1="62" x2="266" y2="78" stroke="#2e7d32" stroke-width="3"/><line x1="374" y1="62" x2="374" y2="78" stroke="#2e7d32" stroke-width="3"/><text x="320" y="58" font-size="12" font-weight="700" text-anchor="middle" fill="#2e7d32">⏱ 2 h 24 min para proteger el cultivo</text></g>
+<g class="cx-marca" data-t="0.95"><circle cx="545" cy="207.2" r="6" fill="#c62828"/><text x="535" y="196" font-size="12" font-weight="700" text-anchor="end">mínima: −3,6 °C (05:00)</text></g>
+<text class="cx-reloj" x="590" y="22" text-anchor="end">🕒 18:00</text>
+</svg>
+<div class="cx-controles"><button class="cx-btn" data-cx="repetir">↻ Ver la noche otra vez</button></div>
+<div class="cx-nota"><i>Nota.</i> Datos ilustrativos, elaborados para explicar el caso; no corresponden a una medición real.</div>
+</div>
+
+Sin el sensor, la familia solo habría visto la helada al amanecer. Con el sensor, tuvo más de dos horas para actuar. **Esa diferencia es el valor del IoT.**
+
 **Preguntas de análisis**
 
 **Activación de conocimientos previos**
@@ -75,15 +103,17 @@ Ese dispositivo, la red que lo conecta, el servidor que guarda los datos, el mod
 - Producto de unidad: Datalogger funcional con los sensores de la invención, dataset propio persistido en base de datos y reporte de búsqueda de antecedentes con la idea elegida.
 - Avance del producto en esta sesión: equipo conformado, repositorio creado, titularidad y confidencialidad acordadas, cuaderno de laboratorio abierto y primera lista de problemas candidatos.
 
-**Figura 1. Roadmap del producto de la unidad**
+**Figura 2. Roadmap del producto de la unidad**
 
-```mermaid
-flowchart TB
-    A["S1: reto, equipo<br/>y titularidad"] --> B["S2: sensores en la ESP32<br/>y búsqueda de patentes"] --> C["S3: cadena sensor, red<br/>y base de datos"] --> D["S4: MQTT y HTTP<br/>y elección de la idea"] --> E["S5: datalogger<br/>y reporte de antecedentes"]
-    classDef done fill:#e8f5e9,stroke:#2e7d32,color:#111;
-    classDef today fill:#ffe08a,stroke:#9a6b00,stroke-width:2px,color:#111;
-    class A today;
-```
+<div class="cx-figura">
+<div class="cx-roadmap">
+<div class="cx-hito-r cx-hoy"><div class="cx-punto"><span>S1</span></div><div class="cx-txt"><b>Reto, equipo y titularidad</b>Equipo, repositorio, acuerdo de titularidad y cuaderno de laboratorio.</div></div>
+<div class="cx-hito-r"><div class="cx-punto"><span>S2</span></div><div class="cx-txt"><b>Sensores en la ESP32 y búsqueda de patentes</b>Primer sensor leído por la ESP32; tres ideas candidatas.</div></div>
+<div class="cx-hito-r"><div class="cx-punto"><span>S3</span></div><div class="cx-txt"><b>Cadena sensor, red y base de datos</b>El dato llega a una base de datos; ficha de problema técnico.</div></div>
+<div class="cx-hito-r"><div class="cx-punto"><span>S4</span></div><div class="cx-txt"><b>MQTT y HTTP y elección de la idea</b>Envío por protocolos IoT; defensa del espacio libre de novedad.</div></div>
+<div class="cx-hito-r"><div class="cx-punto"><span>S5</span></div><div class="cx-txt"><b>Datalogger y reporte de antecedentes</b>Producto de la Unidad 1.</div></div>
+</div>
+</div>
 
 ## 2. Explica
 
@@ -91,19 +121,26 @@ Tiempo: 25 min.
 
 ### 2.1 Arquitectura de la sesión
 
-**Figura 2. Elementos de un sistema IoT en el proyecto CONECTA**
+**Figura 3. Recorrido de un dato en el sistema CONECTA**
 
-```mermaid
-flowchart TB
-    F["Mundo físico<br/>temperatura y humedad en la chacra"] --> S["Sensores"]
-    S --> N["conecta-nodo<br/>microcontrolador ESP32"]
-    N -->|red inalámbrica| G["Gateway o router"]
-    G -->|internet| C["Nube<br/>servidor y base de datos"]
-    C --> W["Aplicación<br/>dashboard y alertas"]
-    C --> I["Análisis<br/>predicción de heladas"]
-    I --> A["Actuador<br/>riego o calefacción"]
-    A --> F
-```
+<div class="cx-figura cx-flujo">
+<svg viewBox="0 0 840 260" role="img" aria-label="Ciclo del dato: mundo físico, sensor, conecta-nodo, gateway, nube, inteligencia artificial, aplicación, actuador y de vuelta al mundo físico">
+<path id="cx-ruta-s01" class="cx-ruta" d="M70,130 V60 H760 V200 H70 Z"/>
+<circle class="cx-paquete" r="7"><animateMotion dur="10s" repeatCount="indefinite" begin="0s"><mpath href="#cx-ruta-s01"/></animateMotion></circle>
+<circle class="cx-paquete" r="7"><animateMotion dur="10s" repeatCount="indefinite" begin="-3.3s"><mpath href="#cx-ruta-s01"/></animateMotion></circle>
+<circle class="cx-paquete" r="7"><animateMotion dur="10s" repeatCount="indefinite" begin="-6.6s"><mpath href="#cx-ruta-s01"/></animateMotion></circle>
+<g transform="translate(70,130)"><g class="cx-nodo" data-orden="1" data-tit="Mundo físico" data-info="Todo empieza aquí: durante la noche la temperatura del aire baja en la chacra. Es el fenómeno que queremos medir."><rect x="-60" y="-28" width="120" height="56"/><text class="cx-ico" y="-3" text-anchor="middle">🌱</text><text class="cx-tit" y="19" text-anchor="middle">Mundo físico</text></g></g>
+<g transform="translate(230,60)"><g class="cx-nodo" data-orden="2" data-tit="Sensor" data-info="Convierte la temperatura y la humedad en una señal eléctrica que el microcontrolador puede leer. Lo verás en la S2."><rect x="-60" y="-28" width="120" height="56"/><text class="cx-ico" y="-3" text-anchor="middle">🌡️</text><text class="cx-tit" y="19" text-anchor="middle">Sensor</text></g></g>
+<g transform="translate(400,60)"><g class="cx-nodo" data-orden="3" data-tit="conecta-nodo (ESP32)" data-info="El microcontrolador lee el sensor cada pocos minutos, le agrega la fecha y la hora y empaqueta el dato para enviarlo. S2 y S3."><rect x="-60" y="-28" width="120" height="56"/><text class="cx-ico" y="-3" text-anchor="middle">📟</text><text class="cx-tit" y="19" text-anchor="middle">ESP32</text></g></g>
+<g transform="translate(570,60)"><g class="cx-nodo" data-orden="4" data-tit="Gateway" data-info="Recibe los datos de uno o varios nodos por Wi-Fi o ESP-NOW y los pasa a internet. Lo verás en la S6."><rect x="-60" y="-28" width="120" height="56"/><text class="cx-ico" y="-3" text-anchor="middle">📶</text><text class="cx-tit" y="19" text-anchor="middle">Gateway</text></g></g>
+<g transform="translate(760,60)"><g class="cx-nodo" data-orden="5" data-tit="Nube" data-info="Un servidor recibe el dato (por ejemplo, con MQTT o HTTP) y lo guarda en una base de datos. S3, S4 y S7."><rect x="-60" y="-28" width="120" height="56"/><text class="cx-ico" y="-3" text-anchor="middle">☁️</text><text class="cx-tit" y="19" text-anchor="middle">Nube</text></g></g>
+<g transform="translate(760,200)"><g class="cx-nodo" data-orden="6" data-tit="Inteligencia artificial" data-info="Un modelo analiza la tendencia de la temperatura y estima si habrá helada en las próximas horas. S11 y S12."><rect x="-60" y="-28" width="120" height="56"/><text class="cx-ico" y="-3" text-anchor="middle">🧠</text><text class="cx-tit" y="19" text-anchor="middle">IA</text></g></g>
+<g transform="translate(520,200)"><g class="cx-nodo" data-orden="7" data-tit="Aplicación" data-info="El dashboard muestra los datos en tiempo real y envía la alerta al celular del productor. Lo verás en la S7."><rect x="-60" y="-28" width="120" height="56"/><text class="cx-ico" y="-3" text-anchor="middle">📱</text><text class="cx-tit" y="19" text-anchor="middle">Aplicación</text></g></g>
+<g transform="translate(280,200)"><g class="cx-nodo" data-orden="8" data-tit="Actuador" data-info="Un relé enciende el riego o la calefacción para proteger el cultivo: el sistema vuelve a actuar sobre el mundo físico y el ciclo se cierra. S9."><rect x="-60" y="-28" width="120" height="56"/><text class="cx-ico" y="-3" text-anchor="middle">💧</text><text class="cx-tit" y="19" text-anchor="middle">Actuador</text></g></g>
+</svg>
+<div class="cx-leyenda">Los puntos amarillos son <b>datos</b> que viajan por el sistema. Pulsa <b>▶ Reproducir recorrido</b> o haz clic en cualquier bloque para saber qué hace.</div>
+<div class="cx-controles"><button class="cx-btn" data-cx="auto">▶ Reproducir recorrido</button><button class="cx-btn cx-sec" data-cx="siguiente">Siguiente paso →</button></div>
+</div>
 
 Lectura del diagrama: el sistema empieza y termina en el mundo físico. Los **sensores** convierten un fenómeno (la temperatura) en una señal; el **microcontrolador** la lee y la empaqueta; la **red** la lleva hasta internet; la **nube** la guarda y la procesa; la **aplicación** la muestra a las personas y el **análisis** decide si hay riesgo; finalmente, el **actuador** devuelve una acción al mundo físico. Hoy no programaremos nada de esto: aprenderás a reconocer cada pieza, porque durante el semestre construirás una por una.
 
@@ -111,9 +148,25 @@ Lectura del diagrama: el sistema empieza y termina en el mundo físico. Los **se
 
 **Definición.** La Unión Internacional de Telecomunicaciones (UIT) define el IoT como una infraestructura global para la sociedad de la información que permite ofrecer servicios avanzados interconectando cosas, físicas y virtuales, mediante tecnologías de la información y la comunicación interoperables (ITU-T, 2012). En palabras simples: **objetos físicos que miden o actúan, conectados a una red, cuyos datos se usan para tomar decisiones sin que una persona tenga que intervenir en cada paso**.
 
-Para que algo sea "IoT" deben estar presentes tres ideas:
+Para que algo sea "IoT" deben estar presentes tres ingredientes a la vez (Figura 4).
 
-**Tabla 3. Rasgos que definen un sistema IoT**
+**Figura 4. Los tres ingredientes del IoT**
+
+<div class="cx-figura cx-venn">
+<svg viewBox="0 0 420 300" role="img" aria-label="Tres círculos superpuestos: mide o actúa, se conecta y usa el dato; en la intersección de los tres está el IoT">
+<circle class="cx-c1" cx="160" cy="115" r="95"/>
+<circle class="cx-c2" cx="260" cy="115" r="95"/>
+<circle class="cx-c3" cx="210" cy="200" r="95"/>
+<text class="cx-lbl l1" x="118" y="95" text-anchor="middle">🌡️ Mide o actúa</text>
+<text class="cx-lbl l2" x="302" y="95" text-anchor="middle">📶 Se conecta</text>
+<text class="cx-lbl l3" x="210" y="262" text-anchor="middle">🧠 Usa el dato</text>
+<g class="cx-centro"><circle cx="210" cy="148" r="27" fill="#ffffff" stroke="#111" stroke-width="2"/><text x="210" y="155" font-size="19" text-anchor="middle">IoT</text></g>
+</svg>
+<div class="cx-controles"><button class="cx-btn cx-sec" data-cx="repetir">↻ Repetir animación</button></div>
+<div class="cx-nota"><i>Nota.</i> Elaboración propia a partir de ITU-T (2012).</div>
+</div>
+
+**Tabla 2. Rasgos que definen un sistema IoT**
 
 | Rasgo | Qué significa | Ejemplo en `CONECTA` |
 |---|---|---|
@@ -125,21 +178,34 @@ Para que algo sea "IoT" deben estar presentes tres ideas:
 
 Un *smartphone* que solo navega por internet no es, por sí mismo, un sistema IoT; un termómetro digital que no se conecta a nada tampoco. El IoT aparece cuando **lo físico, la red y el dato** se juntan.
 
-**Evolución histórica.** El IoT no nació de un día para otro; es la suma de varias tecnologías que maduraron en distintos momentos.
+!!! tip "Idea clave"
+    Si le falta uno de los tres ingredientes, no es IoT: es un aparato electrónico, una computadora conectada o una base de datos, pero no un sistema IoT.
 
-**Tabla 4. Hitos en la evolución del IoT**
+**Pon a prueba la idea.** Decide si cada caso es o no un sistema IoT:
 
-| Año | Hito | Por qué importa |
-|---|---|---|
-| 1969 | Primera conexión de ARPANET, antecesora de internet. | Nace la idea de redes de computadoras que intercambian datos. |
-| 1982 | En la Universidad Carnegie Mellon se conecta una máquina expendedora de bebidas a la red para consultar si tenía latas frías. | Es uno de los primeros "objetos conectados" documentados. |
-| 1999 | Kevin Ashton usa la expresión *Internet of Things* en una presentación sobre etiquetas de identificación por radiofrecuencia (RFID) en la cadena de suministro. | Se pone nombre al concepto: que las cosas generen datos sin que una persona los digite. |
-| 1998-2012 | Se estandariza y despliega el Protocolo de Internet versión 6 (IPv6). | Ofrece direcciones suficientes para conectar miles de millones de dispositivos. |
-| 2008-2009 | Según Cisco, el número de dispositivos conectados supera al de personas en el planeta. | Se considera el "nacimiento" práctico del IoT. |
-| 2012 | La UIT publica la Recomendación Y.2060 con una definición y un modelo de referencia del IoT. | El IoT se vuelve un campo con estándares formales. |
-| 2016 en adelante | Microcontroladores baratos con Wi-Fi y Bluetooth integrados (como la ESP32), redes de bajo consumo (LoRaWAN, NB-IoT) y nubes con servicios IoT. | Cualquier estudiante puede construir un prototipo IoT con pocos recursos. |
+<div class="cx-quiz">
+<div class="cx-preg" data-ops="Sí es IoT|No es IoT" data-resp="No es IoT"><div class="cx-enun">1. Un termómetro digital de cocina que muestra la temperatura en su pantalla.</div><div class="cx-fb">Mide, pero no se conecta a ninguna red y nadie usa sus datos en otro sistema.</div></div>
+<div class="cx-preg" data-ops="Sí es IoT|No es IoT" data-resp="Sí es IoT"><div class="cx-enun">2. Un medidor de agua que envía cada hora el consumo a la empresa, y la empresa detecta fugas automáticamente.</div><div class="cx-fb">Mide (consumo), se conecta (envía cada hora) y usa el dato (detecta fugas): tiene los tres ingredientes.</div></div>
+<div class="cx-preg" data-ops="Sí es IoT|No es IoT" data-resp="No es IoT"><div class="cx-enun">3. Una laptop con la que ves videos por internet.</div><div class="cx-fb">Está conectada, pero no mide ni actúa sobre el mundo físico: es una computadora en red.</div></div>
+<div class="cx-preg" data-ops="Sí es IoT|No es IoT" data-resp="Sí es IoT"><div class="cx-enun">4. Una estación CONECTA que mide la temperatura en la chacra, la envía por Wi-Fi y alerta si hay riesgo de helada.</div><div class="cx-fb">Es el ejemplo completo: percepción, conectividad y uso inteligente del dato.</div></div>
+<div class="cx-preg" data-ops="Sí es IoT|No es IoT" data-resp="No es IoT"><div class="cx-enun">5. Una cámara que graba en su memoria interna y nunca se conecta a una red.</div><div class="cx-fb">Percibe el mundo físico, pero sin conectividad sus datos no salen del aparato.</div></div>
+<div class="cx-marcador"></div>
+</div>
 
-*Nota.* Adaptado de Ashton (2009), Evans (2011) e ITU-T (2012).
+**Evolución histórica.** El IoT no nació de un día para otro; es la suma de varias tecnologías que maduraron en distintos momentos. Recorre la línea de tiempo de la Figura 5 y haz clic en cada hito para saber por qué importa.
+
+**Figura 5. Hitos en la evolución del IoT**
+
+<div class="cx-timeline">
+<div class="cx-th"><span class="cx-anio">1969</span>Primera conexión de ARPANET, antecesora de internet.<div class="cx-det">Nace la idea de redes de computadoras que intercambian datos.</div></div>
+<div class="cx-th"><span class="cx-anio">1982</span>En la Universidad Carnegie Mellon conectan una máquina expendedora de bebidas a la red para consultar si tenía latas frías.<div class="cx-det">Es uno de los primeros "objetos conectados" documentados: una cosa que informa su estado sin que alguien vaya a verla.</div></div>
+<div class="cx-th"><span class="cx-anio">1999</span>Kevin Ashton usa la expresión <i>Internet of Things</i> en una presentación sobre etiquetas de identificación por radiofrecuencia (RFID) en la cadena de suministro.<div class="cx-det">Se pone nombre al concepto: que las cosas generen datos sin que una persona tenga que digitarlos.</div></div>
+<div class="cx-th"><span class="cx-anio">1998-2012</span>Se estandariza y despliega el Protocolo de Internet versión 6 (IPv6).<div class="cx-det">Ofrece direcciones suficientes para conectar miles de millones de dispositivos.</div></div>
+<div class="cx-th"><span class="cx-anio">2008-2009</span>Según Cisco, el número de dispositivos conectados supera al de personas en el planeta.<div class="cx-det">Se considera el "nacimiento" práctico del IoT.</div></div>
+<div class="cx-th"><span class="cx-anio">2012</span>La UIT publica la Recomendación Y.2060 con una definición y un modelo de referencia del IoT.<div class="cx-det">El IoT se vuelve un campo con estándares formales.</div></div>
+<div class="cx-th"><span class="cx-anio">2016 en adelante</span>Microcontroladores baratos con Wi-Fi y Bluetooth integrados (como la ESP32), redes de bajo consumo (LoRaWAN, NB-IoT) y nubes con servicios IoT.<div class="cx-det">Cualquier estudiante puede construir un prototipo IoT con pocos recursos: es lo que harás este semestre.</div></div>
+</div>
+<div class="cx-nota"><i>Nota.</i> Adaptado de Ashton (2009), Evans (2011) e ITU-T (2012).</div>
 
 **Ejemplo del proyecto.** `CONECTA` es posible gracias a esa evolución: hace veinte años, una estación de monitoreo en campo necesitaba equipos caros y un técnico que descargara los datos a mano. Hoy una ESP32 de bajo costo, un par de sensores y una conexión inalámbrica bastan para tener datos en tiempo real en el celular.
 
@@ -147,18 +213,19 @@ Un *smartphone* que solo navega por internet no es, por sí mismo, un sistema Io
 
 **Aplicaciones.** El IoT está presente en casi todos los sectores. Lo que cambia de uno a otro es *qué* se mide y *qué decisión* se toma con el dato.
 
-**Tabla 5. Aplicaciones del IoT por sector**
+Pasa el cursor (o toca, en el celular) cada tarjeta de la Figura 6 para darle la vuelta.
 
-| Sector | Qué se mide | Qué decisión se toma | Ejemplo |
-|---|---|---|---|
-| Agricultura | Temperatura, humedad del suelo, radiación. | Cuándo regar, cuándo proteger el cultivo. | Alerta de heladas, riego automático. |
-| Hogar | Puertas, movimiento, consumo eléctrico. | Encender luces, avisar de una intrusión. | Domótica y vigilancia de viviendas. |
-| Salud | Pulso, oxigenación, caídas. | Avisar a un familiar o a un centro de salud. | Monitoreo remoto de adultos mayores. |
-| Ciudad | Tráfico, calidad del aire, nivel de contenedores. | Ajustar semáforos, programar rutas de recojo. | Ciudades inteligentes. |
-| Industria | Vibración, temperatura de motores, consumo. | Programar un mantenimiento antes de una falla. | Mantenimiento predictivo (IoT industrial). |
-| Medio ambiente | Nivel de ríos, calidad del agua. | Emitir una alerta temprana. | Monitoreo de cuencas y desbordes. |
+**Figura 6. Aplicaciones del IoT por sector**
 
-*Nota.* Elaboración propia.
+<div class="cx-tarjetas">
+<div class="cx-tarjeta"><div class="cx-giro"><div class="cx-cara cx-frente"><div class="cx-emoji">🌾</div><b>Agricultura</b><small>gira la tarjeta</small></div><div class="cx-cara cx-dorso"><span><b>Mide:</b> temperatura, humedad del suelo, radiación.</span><span><b>Decide:</b> cuándo regar o proteger el cultivo.</span><span><b>Ejemplo:</b> alerta de heladas, riego automático.</span></div></div></div>
+<div class="cx-tarjeta"><div class="cx-giro"><div class="cx-cara cx-frente"><div class="cx-emoji">🏠</div><b>Hogar</b><small>gira la tarjeta</small></div><div class="cx-cara cx-dorso"><span><b>Mide:</b> puertas, movimiento, consumo eléctrico.</span><span><b>Decide:</b> encender luces, avisar de una intrusión.</span><span><b>Ejemplo:</b> domótica y vigilancia de viviendas.</span></div></div></div>
+<div class="cx-tarjeta"><div class="cx-giro"><div class="cx-cara cx-frente"><div class="cx-emoji">🩺</div><b>Salud</b><small>gira la tarjeta</small></div><div class="cx-cara cx-dorso"><span><b>Mide:</b> pulso, oxigenación, caídas.</span><span><b>Decide:</b> avisar a un familiar o a un centro de salud.</span><span><b>Ejemplo:</b> monitoreo remoto de adultos mayores.</span></div></div></div>
+<div class="cx-tarjeta"><div class="cx-giro"><div class="cx-cara cx-frente"><div class="cx-emoji">🏙️</div><b>Ciudad</b><small>gira la tarjeta</small></div><div class="cx-cara cx-dorso"><span><b>Mide:</b> tráfico, calidad del aire, nivel de contenedores.</span><span><b>Decide:</b> ajustar semáforos, programar rutas de recojo.</span><span><b>Ejemplo:</b> ciudades inteligentes.</span></div></div></div>
+<div class="cx-tarjeta"><div class="cx-giro"><div class="cx-cara cx-frente"><div class="cx-emoji">🏭</div><b>Industria</b><small>gira la tarjeta</small></div><div class="cx-cara cx-dorso"><span><b>Mide:</b> vibración y temperatura de motores, consumo.</span><span><b>Decide:</b> programar un mantenimiento antes de una falla.</span><span><b>Ejemplo:</b> mantenimiento predictivo (IoT industrial).</span></div></div></div>
+<div class="cx-tarjeta"><div class="cx-giro"><div class="cx-cara cx-frente"><div class="cx-emoji">🌊</div><b>Medio ambiente</b><small>gira la tarjeta</small></div><div class="cx-cara cx-dorso"><span><b>Mide:</b> nivel de ríos, calidad del agua.</span><span><b>Decide:</b> emitir una alerta temprana.</span><span><b>Ejemplo:</b> monitoreo de cuencas y desbordes.</span></div></div></div>
+</div>
+<div class="cx-nota"><i>Nota.</i> Elaboración propia.</div>
 
 En la Universidad Peruana Unión ya se han desarrollado tesis con este enfoque, por ejemplo, sistemas domóticos para la vigilancia remota de viviendas (Mamani, 2019) y sistemas de control de accesos mediante IoT (Ccamerccoa, 2019).
 
@@ -205,7 +272,7 @@ Antes de empezar, cada integrante comprueba que tiene:
 
 Formen equipos de dos o tres integrantes. Cada integrante asume un rol principal, sin dejar de participar en todo el proyecto:
 
-**Tabla 6. Roles del equipo**
+**Tabla 3. Roles del equipo**
 
 | Rol | Responsabilidad principal |
 |---|---|
@@ -242,8 +309,8 @@ Una invención solo puede patentarse si **no se ha divulgado antes** de presenta
 
 ### 3.5 Elaborar el mapa IoT de `CONECTA` y listar problemas candidatos
 
-1. En una hoja, dibuja el sistema `CONECTA` siguiendo la Figura 2 y escribe en cada bloque qué hace y qué tecnología usaría.
-2. Clasifica cada elemento según el rasgo IoT que cumple (Tabla 3): percepción o acción, conectividad o uso inteligente del dato.
+1. En una hoja, dibuja el sistema `CONECTA` siguiendo la Figura 3 y escribe en cada bloque qué hace y qué tecnología usaría.
+2. Clasifica cada elemento según el rasgo IoT que cumple (Tabla 2): percepción o acción, conectividad o uso inteligente del dato.
 3. En equipo, propongan **cinco problemas de su entorno** (hogar, campo, universidad, salud, ciudad) que podrían resolverse con el mismo esquema: medir, conectar, analizar y actuar. Para cada uno, indiquen qué se mediría y qué decisión se tomaría.
 
 **Producto del paso:** mapa IoT de `CONECTA` y tabla de cinco problemas candidatos.
@@ -259,7 +326,7 @@ Tiempo: 3h fuera del aula.
 Investiga cómo se está aplicando el IoT en el mundo real y relaciona esos casos con los problemas candidatos de tu equipo.
 
 1. Busca **tres noticias o artículos actuales** (de 2024 en adelante) sobre implementaciones de IoT en sectores distintos. Para cada uno, completa: sector, problema que resuelve, qué mide, cómo se conecta, qué decisión se toma y fuente (en formato APA 7).
-2. Elabora el mapa IoT de **uno** de tus tres casos, con la misma estructura de la Figura 2.
+2. Elabora el mapa IoT de **uno** de tus tres casos, con la misma estructura de la Figura 3.
 3. Revisa los cinco problemas candidatos de tu equipo y elige los **tres** con más potencial. Justifica tu elección en dos o tres líneas por problema.
 4. Sube al repositorio el acuerdo firmado (escaneado) en una carpeta privada o entrégalo al docente, según se indique, y registra en el cuaderno de laboratorio la entrada de esta actividad.
 
@@ -309,7 +376,7 @@ el más difícil de construir en tu propio prototipo y por qué?
 
 - El archivo respeta el nombre solicitado.
 - Presenta tres casos de sectores distintos, de 2024 en adelante, con su fuente en APA 7.
-- Incluye el mapa IoT de un caso con los seis elementos de la Figura 2 identificados.
+- Incluye el mapa IoT de un caso con los elementos de la Figura 3 identificados.
 - Presenta los tres problemas candidatos elegidos con su justificación.
 - Muestra el enlace al repositorio del equipo con un *commit* propio.
 - Cada captura muestra reloj y usuario o perfil; las fechas son coherentes con los commits de GitHub.
@@ -323,7 +390,7 @@ el más difícil de construir en tu propio prototipo y por qué?
 
 ### 4.6 Rúbrica de evaluación
 
-**Tabla 2. Rúbrica de evaluación**
+**Tabla 4. Rúbrica de evaluación**
 
 | Criterio | Peso (%) | A (20 pts) | B (15 pts) | C (10 pts) | D (5 pts) | Nivel obtenido |
 |---|---:|---|---|---|---|---:|
