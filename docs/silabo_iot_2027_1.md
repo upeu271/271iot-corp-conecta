@@ -152,6 +152,7 @@ La evaluación se rige por el Reglamento de Estudios: <https://upeu.edu.pe/regla
 | 4 | Internet - Wi-Fi. |
 | 5 | Proyector y/o TV Smart. |
 | 6 | Bases de datos de patentes: Patentscope (OMPI), Espacenet, Latipat y Google Patents. |
+| 7 | Kit individual obligatorio, en todas las clases: ESP32 DevKit V1, protoboard y sensores básicos (DHT22, DS18B20, BME280, LDR, OLED, microSD, relé y actuadores); por equipo, una segunda ESP32 y una ESP32-CAM. Detalle en la S1. |
 
 ## IX. Referencias
 

@@ -29,11 +29,15 @@ Al concluir la clase, estarás en condiciones de:
 
 Al terminar la sesión, tu equipo tendrá:
 
+- La **`ESP32` de cada integrante probada**: reconocida por la PC y con el programa `Blink` cargado.
 - El **equipo conformado** (dos o tres integrantes) con roles asignados.
 - El **repositorio del proyecto** creado en GitHub a partir de la plantilla del curso (`271iot-corp-<proyecto>`), con sus `topics`.
 - El **acuerdo de titularidad y compromiso de confidencialidad** firmado por todos los integrantes.
 - El **cuaderno de laboratorio fechado** abierto (`docs/cuaderno.md` en el repositorio y su versión en papel).
 - Un **mapa IoT** del sistema de referencia `CONECTA`, que identifica sus elementos: sensores, `ESP32`, red, nube, aplicación y actuador.
+
+!!! warning "Tu ESP32 y tu kit, en todas las clases"
+    Cada estudiante trabaja con **su propia ESP32 y su kit de sensores** (Tabla 3). Desde hoy los traes a cada clase: sin kit no puedes hacer la práctica ni generar la evidencia de tu aporte individual.
 
 ### 1.5 Metodología
 
@@ -41,7 +45,7 @@ Al terminar la sesión, tu equipo tendrá:
 
 | Actividades a Realizar en el Periodo | Orientaciones generales (Orientaciones Metodológicas) | Material de estudio recomendado |
 |---|---|---|
-| Revisión previa individual | Lee la sumilla y el Anexo del sílabo (articulación con el Programa Patenta). Anota un problema de tu entorno que creas que podría resolverse midiendo algo. | Sílabo 2027-1; sitio del Programa Patenta (<https://www.patenta.pe>); Recomendación ITU-T Y.2060 (secciones 3 y 6). |
+| Revisión previa individual | Consigue tu ESP32 y tu kit (Tabla 3) y tráelos a clase. Lee la sumilla y el Anexo del sílabo; anota un problema de tu entorno que podría resolverse midiendo algo. | Sílabo 2027-1; sitio del Programa Patenta (<https://www.patenta.pe>); Recomendación ITU-T Y.2060 (secciones 3 y 6). |
 | Clase presencial | Exposición dialogada con el caso de las heladas, análisis del sistema `CONECTA` y trabajo en equipos para organizar el proyecto del semestre. | Pasos 3.1 a 3.5 de esta guía. |
 | Evaluación formativa | Revisión del mapa IoT y del acuerdo firmado al cierre de la clase; entrega del informe de la actividad autónoma. | Indicaciones de entrega (4.3), rúbrica de evaluación (4.6). |
 
@@ -238,7 +242,7 @@ Tiempo: 2h.
 
 **Actividades para realizar:**
 
-- **3.1** Verificar el punto de partida.
+- **3.1** Verificar el punto de partida: kit completo y ESP32 funcionando.
 - **3.2** Conformar el equipo y asignar roles.
 - **3.3** Crear el repositorio del proyecto.
 - **3.4** Firmar el acuerdo de titularidad y confidencialidad y abrir el cuaderno de laboratorio.
@@ -246,15 +250,45 @@ Tiempo: 2h.
 
 ### 3.1 Verificar el punto de partida
 
-Cada integrante tiene: cuenta de GitHub con nombre o foto visible, acceso al sitio del curso y un cuaderno físico exclusivo para el curso.
+Cada integrante tiene: cuenta de GitHub con nombre o foto visible, un cuaderno físico exclusivo para el curso y **su kit completo** (Tabla 3).
 
-**Producto del paso:** los tres requisitos cumplidos por todos los integrantes.
+**Tabla 3. Kit de trabajo**
+
+| Componente | Para qué sirve | Sesiones |
+|---|---|---|
+| **Individual (cada estudiante)** | | |
+| `ESP32 DevKit V1` (ESP32-WROOM-32) y cable USB **de datos** | Microcontrolador con Wi-Fi y Bluetooth: el corazón de cada práctica. | Todas |
+| Protoboard de 830 puntos y cables dupont (macho-macho y macho-hembra) | Conectar sin soldar. | Todas |
+| LED, resistencias (220 Ω y 10 kΩ), pulsador y potenciómetro | Primeras salidas y entradas digitales y analógicas. | S1, S2 |
+| `DHT22` | Temperatura y humedad del aire (digital). | S2 a S5 |
+| `DS18B20` | Temperatura con bus 1-Wire (versión sumergible). | S2, S3 |
+| `BME280` | Temperatura, humedad y presión por bus I²C. | S2, S3 |
+| Fotorresistencia (LDR) | Luz ambiental (señal analógica). | S2 |
+| Pantalla `OLED SSD1306` 0,96" (I²C) | Mostrar lecturas en el propio nodo. | S2, S3 |
+| Módulo `microSD` (SPI) y tarjeta | Guardar datos sin conexión (respaldo del datalogger). | S2, S4 |
+| Módulo relé de 1 canal, buzzer y servo `SG90` | Actuadores y alarmas. | S9, S12 |
+| **Por equipo** | | |
+| Segunda `ESP32` (gateway) | Red de nodos con ESP-NOW y Wi-Fi. | S6 a S10 |
+| `ESP32-CAM` con programador USB | Visión por computadora. | S13 |
+| Sensores propios de la invención | Los que exija el problema de tu equipo. | Desde S4 |
+
+*Nota.* Los modelos pueden reemplazarse por equivalentes; consulta al docente antes de comprar.
+
+Luego, comprueba tu ESP32:
+
+1. Instala Arduino IDE 2 y el paquete de placas **esp32 de Espressif** (Gestor de placas).
+2. Conecta la ESP32 por USB y verifica que aparece un puerto `COM` (en Windows: Administrador de dispositivos → Puertos). Si no aparece, instala el controlador `CP210x` o `CH340`, según el chip USB de tu placa.
+3. Selecciona la placa **ESP32 Dev Module** y carga el ejemplo `Blink` (Archivo → Ejemplos → 01.Basics). En la DevKit V1, el LED integrado está en el pin `GPIO 2`: usa `#define LED_BUILTIN 2` si tu placa no lo define.
+
+**Producto del paso:** kit completo y LED de la ESP32 parpadeando, de cada integrante.
+
+**Error frecuente:** la PC no muestra ningún puerto `COM`. Lo más común es que el cable USB solo sirva para cargar, no para datos; prueba con otro cable antes de reinstalar controladores. Si la carga se queda en `Connecting...`, mantén presionado el botón `BOOT` de la placa hasta que empiece a escribir.
 
 ### 3.2 Conformar el equipo y asignar roles
 
 Cada integrante asume un rol principal, sin dejar de participar en todo el proyecto:
 
-**Tabla 3. Roles del equipo**
+**Tabla 4. Roles del equipo**
 
 | Rol | Responsabilidad principal |
 |---|---|
@@ -296,7 +330,7 @@ Una invención solo puede patentarse si **no se ha divulgado antes** de presenta
 
 **Producto del paso:** mapa IoT de `CONECTA` y tabla de cinco problemas candidatos.
 
-**Evidencia de aprendizaje:** fotografía del mapa IoT y del acuerdo firmado, enlace al repositorio con los *commits* de todos y la tabla de problemas candidatos (refleja el 1.4).
+**Evidencia de aprendizaje:** video corto del LED de tu ESP32 parpadeando, fotografía del mapa IoT y del acuerdo firmado, enlace al repositorio con los *commits* de todos y la tabla de problemas candidatos (refleja el 1.4).
 
 ## 4. Crea: actividad autónoma
 
@@ -369,7 +403,7 @@ el más difícil de construir en tu propio prototipo y por qué?
 
 ### 4.6 Rúbrica de evaluación
 
-**Tabla 4. Rúbrica de evaluación**
+**Tabla 5. Rúbrica de evaluación**
 
 | Criterio | Peso (%) | A (20 pts) | B (15 pts) | C (10 pts) | D (5 pts) | Nivel obtenido |
 |---|---:|---|---|---|---|---:|
